@@ -2,7 +2,7 @@
 
 Varve has no Nextflow code and no schema for run facts. The scripts here write ordinary tags and
 attributes, and a few naming conventions make the Varve UI show them well. This page lists the
-conventions the scripts follow, which Varve release reads each, and the display settings a storage
+conventions the scripts follow and the display settings a storage
 can carry. It applies to `register_runs.py`, whose own keys are listed in the [README](../README.md#how-the-facts-map-to-varve), and to the nf-core megatests showcase.
 
 ## Tags or attributes
@@ -60,22 +60,18 @@ Other value shapes: an RFC 3339 string (`2025-12-05T18:27:06Z`) is shown as a ti
 `https` address as an external link, and a storage address (`s3://bucket/prefix`) or a path of
 the same storage as a link to that folder when the record has the storage.
 
-These are naming conventions, not a schema. A key that follows none shows its value as it is,
-and every Varve release stores and prints the values the same way.
+These are naming conventions, not a schema. A key that follows none shows its value as it is.
+The UI formats by suffix; `varve show` and JSON output print the stored value.
 
-### What each Varve release shows
+### Varve v0.2.0 and v0.1.0
 
-| | v0.1.0 (released) | The next release |
-|---|---|---|
-| Tags and attributes stored, shown by `varve show`, in JSON and in the UI | yes | yes |
-| `varve find --tag KEY=VALUE`, `--group-by KEY` (tags only) | yes | yes |
-| Durations, sizes and hours formatted by key suffix | no: the plain number | yes |
-| `nextflow.work-dir` and `error.task-dir` shown as links | no: the plain text | yes |
-| The query language, which filters by attribute (`varve find -q '@nextflow.latest-status:failed'`, the UI's query bar) | no | yes |
-| Sorting a list by an attribute, attribute columns | no | yes |
-| Saved views, featured tag keys, header attributes (`ui.*`) | stored as ordinary attributes of the root | yes |
+Everything on this page is in Varve v0.2.0, which the scripts are tested with. A record written
+with v0.1.0 opens in v0.2.0 as it is; nothing has to be registered again.
 
-Nothing has to be rewritten on upgrade: the same record gains the display.
+v0.1.0 stores and prints the same tags and attributes, but it has no query language, so it
+cannot filter or sort by an attribute: `varve find` there filters and groups by tag only. Its UI
+shows attribute values as stored, without the formatting and links above, and does not read the
+`ui.*` settings below. Since the scripts write the facts of a run as attributes, use v0.2.0.
 
 ## Descriptions and who wrote them
 
@@ -97,8 +93,8 @@ same by comparing with the items of its previous load.
 ## Display settings: the `ui.*` attributes of a storage root
 
 A storage's display settings are attributes on its root path (`STORAGE:`), so they travel with the
-record and can be written from the CLI. The UI of the next release reads them. Any release
-lists them as ordinary attributes of the root. Each value is a JSON document stored as a string.
+record and can be written from the CLI. The UI reads them, and `varve show STORAGE:` lists them
+as ordinary attributes of the root. Each value is a JSON document stored as a string.
 
 ### `ui.view.<slug>`: a saved view
 

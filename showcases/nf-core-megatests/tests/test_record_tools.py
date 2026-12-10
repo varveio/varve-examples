@@ -41,7 +41,7 @@ def test_load_writes_the_record_and_its_settings(built):
     assert view == {"title": "Failed runs, largest first", "question": "Which runs failed and still hold the most data?",
                     "note": "Folders whose latest recorded run failed.", "order": 1,
                     "query": "view=paths&q=%40nextflow.latest-status%3Afailed&sort=-size&cols=t%3Anf-core.pipeline%2Ca%3Aerror.process"}
-    if record.has_query():  # answers are computed with the query language, which came after v0.1.0
+    if record.has_query():  # answers are computed with the query language, which v0.1.0 lacks
         assert answer == "1 folders"
         assert json.loads(root["ui.view.runs-by-cpu-hours"])["answer"] == "2 runs · most: alpha old_joliot 195.7 CPU hours"
         assert json.loads(root["ui.view.by-pipeline"])["answer"] == "alpha 6"
@@ -49,7 +49,7 @@ def test_load_writes_the_record_and_its_settings(built):
         assert answer is None
     assert json.loads(root["ui.featured-tags"]) == ["nf-core.pipeline"]
     assert "nextflow.failure" not in paths["alpha/results-dev/aligner_star/"]["effective_tags"], "nothing about a run flows down as a tag"
-    if record.has_query():  # the query language came after v0.1.0
+    if record.has_query():  # v0.1.0 lacks the query language
         failed = record.json("find", "megatests:", "-q", "@nextflow.latest-status:failed")
         assert [item["path"] for item in failed["items"]] == ["alpha/results-dev/"]
 

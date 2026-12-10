@@ -102,18 +102,17 @@ bucket, but it needs inputs that are not in this repository and are not publishe
 checked. Whether these inputs will be published is not decided.
 
 ```sh
-export VARVE_BIN=/path/to/varve            # the build the server will run
+export VARVE_BIN=/path/to/varve            # v0.2.0, or the release the server will run
 
 make record  WORK=work ITEMS=items.json BASE_HOME=base-home   # revise, load, check: about 6 minutes
 make compare WORK=work REFERENCE=reference.json               # against an export of the served record
 make pack    WORK=work NAME=nf-core-2026-12-09-main-fa5263d-7 # the archive and its manifest
 ```
 
-**Which Varve.** The record and its saved views need the query language, which is in
-public `main` and in no release yet; the pack is made with `main` at `fa5263d`, and a pack must
-be made by the build that serves it. With released v0.1.0 the tools
-load a record, but `check` refuses to pass the views unrun. CI runs the tests with v0.1.0, where
-the query-language assertions are skipped; run them with a `main` build before packing.
+**Which Varve.** The record and its saved views need the query language, so the build needs
+Varve v0.2.0; CI runs the tests with it. The pack behind the demo was made with a build of
+`main` at `fa5263d`, shortly before that release, which is why its name carries the commit;
+the record passes `check` with v0.2.0 unchanged.
 
 Every stage from `revise` on runs `varve` with no credentials and a proxy that refuses every
 connection, and the record it writes has live listing turned off, so neither the build nor a

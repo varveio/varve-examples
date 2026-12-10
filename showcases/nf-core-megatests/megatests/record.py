@@ -208,7 +208,7 @@ class Record:
         return info
 
     def has_query(self) -> bool:
-        """Whether this varve has the query language (`find --query`), which came after v0.1.0."""
+        """Whether this varve has the query language (`find --query`), which v0.1.0 lacks."""
         return "--query" in self.run("find", "--help").stdout
 
     def storages(self) -> list[dict]:

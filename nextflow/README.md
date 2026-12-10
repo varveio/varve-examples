@@ -39,7 +39,7 @@ Varve has no Nextflow code. Everything Nextflow-specific is in this folder.
 ## Use it on your own Nextflow bucket
 
 You need Python 3.10 or later (standard library only), [Varve](https://varve.io/docs/guide/install)
-v0.1.0 or later, and, for a bucket, the AWS CLI.
+v0.2.0, and, for a bucket, the AWS CLI.
 
 ```sh
 # 1  Add the bucket to Varve. This lists nothing; list permission is enough later.
@@ -57,7 +57,7 @@ varve refresh lab:results/
 
 # 5  Look.
 varve show lab:results/batch12/
-varve find lab:
+varve find lab: -q '@nextflow.latest-status:failed'
 varve ui
 ```
 
@@ -81,7 +81,7 @@ change the bucket.
 ### What you get
 
 This is the output on the made-up bucket in [`tests/fixtures/bucket`](tests/fixtures/bucket), which
-has two pipelines and five runs, with Varve v0.1.0. The end-to-end test registers the same bucket
+has two pipelines and five runs, with Varve v0.2.0. The end-to-end test registers the same bucket
 and checks these values.
 
 ```console
@@ -96,7 +96,7 @@ done: 4 created
 $ varve show lab:rnaseq/results-1111111/
 Path:           lab:rnaseq/results-1111111/
 Description:    Latest recorded run sleepy_curie failed on 2026-01-10 after 4h 30m (41 tasks succeeded, 1 failed; 212.4 CPU hours). It failed in RSEM_CALCULATEEXPRESSION (SAMPLE_B): Job attempt duration exceeded timeout.
-Registered:     2026-12-10 01:32 UTC
+Registered:     2026-12-10 10:39 UTC
 Attributes:     description.digest=933696faa3e0
                 description.source=facts
                 error.message=Job attempt duration exceeded timeout
@@ -138,11 +138,16 @@ lab:demux/2026/run7/         —         —     —  never
 lab:demux/2026/run8/         —         —     —  never
 lab:rnaseq/results-1111111/  —         —     —  never
 lab:rnaseq/results-2222222/  —         —     —  never
+
+$ varve find lab: -q '@nextflow.latest-status:failed'
+PATH                         KIND  FILES  SIZE  REFRESHED
+lab:rnaseq/results-1111111/  —         —     —  never
 ```
 
-`find` lists five paths: the four folders the script registered and `lab:`, the bucket's root,
+The first `find` lists five paths: the four folders the script registered and `lab:`, the bucket's root,
 which `varve storage add` registered. Sizes are empty because the made-up bucket does not exist. On
-yours, `varve refresh` fills them.
+yours, `varve refresh` fills them. The second filters by an attribute, with the query language:
+the one folder whose latest recorded run failed.
 
 Every fact of a run is an attribute, on the folder it was read in. Varve's tags flow down to every
 registered folder below and a total by tag adds their bytes, so a tag `failed` on a results
@@ -156,18 +161,17 @@ those with a newer run.
 If someone has changed a description in the meantime, in the browser or with `varve edit`, the
 script keeps their text and still updates the tags and attributes.
 
-### Which Varve shows what
+### Which Varve
 
-The script works with released **Varve v0.1.0**: the paths, descriptions, tags and attributes are
-stored and shown, and `find`, `show` and the browser work. v0.1.0 shows attributes as plain
-values, so `nextflow.duration-s` reads `16230`, and it filters and groups by tag only.
+The scripts are tested with **Varve v0.2.0**. Its query language filters and sorts by attribute
+(`varve find lab: -q '@nextflow.cpu-hours:>100' --sort @nextflow.cpu-hours`), and its UI shows
+durations and sizes by key suffix (`4h 30m`), `nextflow.work-dir` and `error.task-dir` as links
+to those folders, a query bar, attribute columns and saved views. `varve show` prints the stored
+value, so `nextflow.duration-s` reads `16230` there.
 
-The **next release**, which the hosted demo runs, reads the same record and adds: durations and
-sizes formatted by key suffix (`4h 30m`), `nextflow.work-dir` and `error.task-dir` as links to
-those folders, the query language, which filters by attribute
-(`varve find lab: -q '@nextflow.latest-status:failed'`), the query bar, sorting by an attribute, and
-saved views. Nothing needs to be registered again after upgrading.
-[docs/conventions.md](docs/conventions.md) has the table.
+v0.1.0 stores and prints the same record but filters and groups by tag only, so it cannot list
+the failed runs. A record written with it opens in v0.2.0 as it is.
+[docs/conventions.md](docs/conventions.md) has the conventions.
 
 ### How the facts map to Varve
 

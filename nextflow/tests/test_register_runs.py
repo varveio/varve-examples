@@ -45,7 +45,7 @@ def test_register_a_bucket_prefix(varve, fixture_bucket, capsys):
     assert failed["description"].startswith("Latest recorded run sleepy_curie failed on 2026-01-10 after 4h 30m")
     assert "hook" not in json.dumps(paths), "no credential-shaped parameter reaches the record"
 
-    if "--query" in run(varve, "find", "--help"):  # the query language, which filters by attribute, came after v0.1.0
+    if "--query" in run(varve, "find", "--help"):  # the query language, which filters by attribute, is in v0.2.0
         by_outcome = json.loads(run(varve, "find", "lab:", "-q", "@nextflow.latest-status:failed", "-o", "json"))
         assert [item["path"] for item in by_outcome["items"]] == ["rnaseq/results-1111111/"]
 

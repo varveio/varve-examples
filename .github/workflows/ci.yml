@@ -11,7 +11,7 @@ permissions:
 env:
   # The released Varve the examples are tested with. Its archive is checked against the
   # release's SHA256SUMS before use.
-  VARVE_VERSION: v0.1.0
+  VARVE_VERSION: v0.2.0
 
 jobs:
   example:
