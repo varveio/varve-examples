@@ -14,7 +14,7 @@ Varve's ordinary commands.
 |---|---|---|---|
 | **Any Nextflow pipeline**, whoever wrote it, with its results in a bucket or on a disk | [`nextflow/`](nextflow/): `register_runs.py` | each results folder traced to its latest recorded run: run name, outcome, duration, CPU hours, failing process and message, work directory | Varve v0.2.0; Python 3.10, standard library only |
 | **nf-core pipelines on your own data** | the same command with [`--nf-core`](nextflow/#nf-core-pipelines) | also the pipeline and release of each run, read from the run's own report and versions file, and a link to that release's output docs | the same; nothing is fetched |
-| Curiosity about **how the hosted demo of nf-core's public test bucket was built** | [`showcases/nf-core-megatests/`](showcases/nf-core-megatests/) | the whole build of one record: 38,951 registered paths over 5 million listed files, the checks, the pack. A worked case, not a template | Varve v0.2.0; DuckDB, pandas, BeautifulSoup; saved inputs that are not published |
+| Curiosity about **how [the hosted demo](https://demo.varve.io/nf-core/) of nf-core's public test bucket was built** | [`showcases/nf-core-megatests/`](showcases/nf-core-megatests/) | the whole build of one record: 38,951 registered paths over 5 million listed files, the checks, the pack. A worked case, not a template | Varve v0.2.0; DuckDB, pandas, BeautifulSoup; saved inputs that are not published |
 
 The first two read only files that Nextflow and your pipelines already wrote, from a copy on
 your machine, and cost nothing beyond listing and copying the small run files of your own prefix.
