@@ -77,6 +77,7 @@ class Pipeline:
         self.database = os.path.join(self.harvest_dir, "meta.duckdb")
         self.raw = os.path.join(self.harvest_dir, "raw")
         self.home = os.path.join(self.work, "home")
+        self.changed: str | None = None  # in an update: the file of keys the two listings differ on
         self.env = dict(os.environ, SHOWCASE_CATALOG=self.catalog_dir, VARVE_META_DB=self.database,
                         SHOWCASE_LISTED_KEYS=os.path.join(self.harvest_dir, "listed-keys.txt"))
 
@@ -93,8 +94,11 @@ class Pipeline:
 
     def fetch(self, jobs: str, raw: str, threads: int, label: str, plan_only: bool = False) -> None:
         requests, size = LIMITS[label]
-        self.script("harvest/fetch.py", jobs, raw, str(threads), "--label", label, "--max-requests", str(requests), "--max-bytes", str(size),
-                    *(["--plan"] if plan_only else []), isolated=True)
+        # The plan gains each key's ETag in the listing: a cached copy is reused only if it is of that object.
+        with_etags = os.path.join(self.harvest_dir, f"jobs-{label}.tsv")
+        self.script("harvest/plan_etags.py", self.database, jobs, with_etags)
+        self.script("harvest/fetch.py", with_etags, raw, str(threads), "--label", label, "--max-requests", str(requests), "--max-bytes", str(size),
+                    *(["--changed", self.changed] if self.changed else []), *(["--plan"] if plan_only else []), isolated=True)
 
     def need_consent(self, stage: str) -> None:
         if not self.args.bill_the_owners:
@@ -192,9 +196,11 @@ class Pipeline:
         return True
 
     def listed_keys(self) -> None:
-        """Say which cached objects are in this build's listing; the parsers read no others."""
+        """Say what this build's listing names under each cached key; the parsers read nothing else.
+        The step stops the build when a cached object is of another size or ETag than the listing's."""
         H = self.harvest_dir
-        self.script("harvest/listed_keys.py", self.database, os.path.join(H, "listed-keys.txt"), self.raw, os.path.join(H, "raw_head"))
+        self.script("harvest/listed_keys.py", self.database, os.path.join(H, "listed-keys.txt"), self.raw, os.path.join(H, "raw_head"),
+                    *(["--changed", self.changed] if self.changed else []))
 
     def parse_tasks(self, first: bool) -> None:
         H = self.harvest_dir
@@ -292,7 +298,8 @@ class Pipeline:
         diff = os.path.join(folder, "diff.json")
 
         say("update: what changed between the two listings")
-        self.script("listing_diff.py", os.path.join(old, "*.parquet"), os.path.join(new, "*.parquet"), "--json", diff)
+        self.changed = os.path.join(folder, "changed-keys.txt")
+        self.script("listing_diff.py", os.path.join(old, "*.parquet"), os.path.join(new, "*.parquet"), "--json", diff, "--changed-keys", self.changed)
         self.args.listing = new
         if self.args.dry_run:
             self.items(mode="plan")

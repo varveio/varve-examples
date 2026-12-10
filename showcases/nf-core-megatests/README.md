@@ -134,7 +134,10 @@ make record WORK=work
 The fetcher (`megatests/harvest/fetch.py`) prints its plan before the first request and stops if a
 round would ask for more than its limit in `megatests/pipeline.py`. It keeps every object it
 gets, stored by key and byte range, and a row for every object that was gone, written as each
-finishes, so a rerun asks for nothing twice and an interrupted run resumes. A ranged read must be
+finishes, so a rerun asks for nothing twice and an interrupted run resumes. A cached object is
+the one a listing names only when its size and ETag are the listing's: a report replaced by a
+later run's of the same length is fetched again, and a build stops if its cache holds another
+object than its listing names, so no parser reads the bytes of a replaced file. A ranged read must be
 answered with the range asked for, no answer is read past the bytes planned, and the stage stops
 with an error if any object could not be had. It runs at most 16 requests at a time, retries a failed request five
 times with a growing wait, and writes one line per request and one per run to a ledger. It reads
@@ -161,8 +164,10 @@ loaded) and the raw cache. What it does:
    objects and the folders they mean: results folders with new or changed run files, new results
    folders, task folders, work folders and cache sessions that appeared or are gone.
 3. **Fetches only what the cache lacks.** The fetch plan is made from the new listing, and the
-   cache is keyed by key, listed size and range, so an object fetched before is never asked for
-   again. The same limits stop a plan that is too large.
+   cache is keyed by key, listed size, ETag and range, so an object fetched before is never
+   asked for again and one that was replaced, even at the same size, is. A cached file from
+   before the cache recorded ETags is fetched again when the comparison marks its key changed.
+   Without `LIST=yes` nothing is fetched, and the update stops if a cached run file changed. The same limits stop a plan that is too large.
 4. **Builds the items** from the new listing and the cache, then merges them into the loaded
    items path by path (`megatests/update.py`):
 

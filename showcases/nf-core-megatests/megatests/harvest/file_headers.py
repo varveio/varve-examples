@@ -24,6 +24,9 @@ import zlib
 
 import duckdb
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off the path
+import raw_files  # noqa: E402
+
 # chromosome 1 (or the first nuclear contig) lengths of common assemblies
 CHR1 = {248956422: "GRCh38", 249250621: "GRCh37", 248387328: "T2T-CHM13", 195154279: "GRCm39",
         195471971: "GRCm38", 230218: "R64 (S. cerevisiae)", 4641652: "E. coli K-12 MG1655",
@@ -156,11 +159,8 @@ def jobs(meta, items_json, out_tsv):
 def parse(raw, meta):
     con = duckdb.connect(meta)
     rows = []
-    listed_path = os.environ.get("SHOWCASE_LISTED_KEYS")
-    listed = {line.rstrip("\n") for line in open(listed_path)} if listed_path and os.path.exists(listed_path) else None
-    for line in open(os.path.join(raw, "index.tsv")):
-        p = line.rstrip("\n").split("\t")
-        if len(p) < 4 or not p[0].startswith("header_") or p[3] != "ok" or (listed is not None and p[1] not in listed):
+    for p in raw_files.cache_rows(raw, raw_files.listed_keys())[0]:  # only objects the listing names
+        if not p[0].startswith("header_") or p[3] != "ok":
             continue
         fmt, key = p[0][7:], p[1]
         data = open(os.path.join(raw, p[2]), "rb").read()

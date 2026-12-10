@@ -10,6 +10,10 @@ folder. --print shows the command, quoted for a shell, and runs nothing.
 The listing and the downloads are requests on your bucket, billed to its owner: a list request
 per 1,000 objects under the prefix, plus one GET per file kept. Running it again downloads only
 what changed, because it runs `aws s3 sync`, so it needs the AWS CLI and your usual credentials.
+`aws s3 sync` copies a file again when its size differs or the object is newer than the local
+copy, whose time it sets to the object's. So a report replaced by one of the same length is
+copied again, as long as nothing else has touched the local file since: sync compares times, not
+contents. The flags that would turn that off (--size-only, --exact-timestamps) are not passed on.
 
 Then: register_runs.py DEST STORAGE:PREFIX/
 Exit status: 0 done, 2 bad arguments or no AWS CLI, otherwise the AWS CLI's.

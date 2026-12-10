@@ -60,7 +60,9 @@ No bucket reads.
 |---|---|
 | `metadata_files.py` | classifies metadata files in the listing: reports, traces, params, task files, cache records |
 | `fetch_plan.py` | writes the fetch plan `fetch-plan.tsv`: kind, key, listed size, byte range |
-| `fetch.py` | the only script that talks to the bucket. Prints the plan, stops if it is over the limit, fetches each object once, keeps a ledger |
+| `plan_etags.py` | adds the listing's ETag to each line of a plan |
+| `fetch.py` | the only script that talks to the bucket. Prints the plan, stops if it is over the limit, fetches each object once, keeps a ledger. Reuses a cached object only for the same size and ETag, and keeps nothing of an object the bucket has replaced since the listing |
+| `listed_keys.py` | writes what the listing names under each cached key (size, ETag); stops the build when the cache holds another object under a listed key. The parsers read only what it vouches for |
 | `run_files.py` | reports, traces, params, DAGs, versions, sample sheets, BioCompute objects, CO2 reports, MultiQC files into tables |
 | `task_files.py`, `cloud_cache.py` | each task's `.command.*` files, exit code and Fusion trace; Nextflow's cloud-cache records |
 | `run_task_tables.py`, `task_details.py` | one row per run and per task; tasks linked to runs through the cache, the trace, then folder names |
