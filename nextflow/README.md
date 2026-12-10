@@ -272,7 +272,10 @@ asked for, and so is any value shaped like a credential or a signed URL. Keep th
 - **The failing task's directory** comes from the report's error box. A trace alone gives only the
   short task hash (`error.task-hash`).
 - **Work directories are not walked.**
-- `fetch_run_files.py` is `aws s3 sync` with file-name filters under `pipeline_info/`. It passes on
+- `fetch_run_files.py` is `aws s3 sync` with file-name filters under `pipeline_info/`. Sync copies
+  a file again when its size differs or the object is newer than the local copy, so a report
+  replaced by one of the same length is copied again unless something else has touched the local
+  file since; it compares times, not contents. If in doubt, copy into an empty folder. It passes on
   only a few aws flags (`--profile`, `--region`, `--endpoint-url`, `--no-sign-request`, `--dryrun`
   and the like) and refuses any that could change which files are copied. `--print` shows the
   quoted command. The tests check the command it builds; they do not run it against a bucket.

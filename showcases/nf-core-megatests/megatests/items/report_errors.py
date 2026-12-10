@@ -2,13 +2,11 @@
 import html, os, re, sys
 raw, out = sys.argv[1], sys.argv[2]
 def text(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
-listed_path = os.environ.get("SHOWCASE_LISTED_KEYS")
-listed = {line.rstrip("\n") for line in open(listed_path)} if listed_path and os.path.exists(listed_path) else None
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harvest"))  # -I leaves the script's folder off the path
+import raw_files  # noqa: E402
 with open(out, "w") as o:
-    for line in open(os.path.join(raw, "index.tsv")):
-        p = line.rstrip("\n").split("\t")
-        if len(p) < 4 or p[0] != "execution_report" or p[3] != "ok": continue
-        if listed is not None and p[1] not in listed: continue
+    for p in raw_files.cache_rows(raw, raw_files.listed_keys())[0]:  # only reports the listing names
+        if p[0] != "execution_report" or p[3] != "ok": continue
         h = open(os.path.join(raw, p[2]), "rb").read().decode("utf-8", "replace")
         m = re.search(r'alert-danger.*?was: <code>([^<]*)</code>.*?<pre[^>]*>(.*?)</pre>', h, re.S)
         if not m: continue

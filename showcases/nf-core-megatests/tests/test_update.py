@@ -86,6 +86,15 @@ def merged(tmp_path):
     return update.merge(loaded, built_items(), touched, present, "2026-08-02")
 
 
+def test_a_report_replaced_at_the_same_size_is_a_changed_key(tmp_path):
+    report = "alpha/results-dev/pipeline_info/execution_report_2026-07-01.html"
+    old = listing(tmp_path, "old", [(report, 100, "failed-run"), ("notes/readme.txt", 1, "f")])
+    new = listing(tmp_path, "new", [(report, 100, "passed-run"), ("notes/readme.txt", 1, "f")])
+    out = tmp_path / "changed.txt"
+    tool("listing_diff.py", old, new, "--changed-keys", str(out))
+    assert out.read_text() == report + "\n", "the fetcher and the cache's readers are told of it"
+
+
 def test_merge_touches_only_what_the_bucket_changed(tmp_path):
     items, counts = merged(tmp_path)
     paths = {item["path"]: item for item in items}

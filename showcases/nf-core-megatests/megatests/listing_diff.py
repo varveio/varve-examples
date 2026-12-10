@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Compare two listings of the bucket: what is new, changed and gone, by object and by folder.
 
-    listing_diff.py OLD_PARQUET_GLOB NEW_PARQUET_GLOB [--json FILE]
+    listing_diff.py OLD_PARQUET_GLOB NEW_PARQUET_GLOB [--json FILE] [--changed-keys FILE]
 
 An object is the same when its key, size and ETag are the same. From the objects the diff derives
 the folders an update cares about: results folders with new or changed run files, new results
 folders, task folders, work folders and cache sessions that appeared or are gone. It reads the
 two inventories' Parquet files only; it makes no request to the bucket.
+
+--changed-keys writes the keys whose size or ETag differs, one per line. The fetcher and the
+readers of its cache take that file: a cached copy of such a key is of the object before the
+change, whatever its size.
 """
 from __future__ import annotations
 
@@ -70,6 +74,11 @@ def touched_folders(connection) -> set[str]:
     return folders
 
 
+def changed_keys(connection) -> list[str]:
+    """The keys in both listings whose size or ETag differs."""
+    return [row[0] for row in connection.execute("select key from diff where state = 'changed' order by 1").fetchall()]
+
+
 def report(result: dict) -> str:
     lines = ["objects:"]
     for state in ("new", "changed", "gone", "same"):
@@ -86,6 +95,7 @@ def main() -> int:
     parser.add_argument("old")
     parser.add_argument("new")
     parser.add_argument("--json", help="also write the summary and the touched folders to this file")
+    parser.add_argument("--changed-keys", help="also write the changed keys to this file, one per line")
     args = parser.parse_args()
     connection = connect(args.old, args.new)
     result = summary(connection)
@@ -94,6 +104,9 @@ def main() -> int:
         result["touched"] = sorted(touched_folders(connection))
         with open(args.json, "w") as handle:
             json.dump(result, handle)
+    if args.changed_keys:
+        with open(args.changed_keys, "w") as handle:
+            handle.write("".join(key + "\n" for key in changed_keys(connection)))
     return 0
 
 

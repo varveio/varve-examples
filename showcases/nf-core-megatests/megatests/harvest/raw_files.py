@@ -63,30 +63,75 @@ def results_folder(key):
 
 
 def listed_keys():
-    """The cached keys that are in the listing being built, or None for no filter.
+    """What the listing being built says of each cached key, or None for no filter.
 
-    The cache outlives a listing: it can hold objects fetched for a newer one. pipeline.py writes
-    the keys of this build's listing that are in the cache to the file SHOWCASE_LISTED_KEYS names,
-    and every reader of the cache skips the rest, so a build is a function of its own listing.
+    The cache outlives a listing: it can hold objects fetched for another one, older or newer.
+    pipeline.py has listed_keys.py write, for every cached key that is in this build's listing,
+    the listed size and ETag and whether a diff of two listings marks the key changed, to the
+    file SHOWCASE_LISTED_KEYS names. Returns {key: (size, etag, changed)}.
     """
     path = os.environ.get("SHOWCASE_LISTED_KEYS")
     if not path or not os.path.exists(path):
         return None
+    listed = {}
     with open(path) as handle:
-        return {line.rstrip("\n") for line in handle}
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            listed[parts[0]] = (parts[1], parts[2], parts[3] == "changed") if len(parts) >= 4 else (None, "", False)
+    return listed
+
+
+def names_listed_object(row, entry):
+    """Whether a row of index.tsv is of the object the listing names: the same size and ETag.
+
+    A report can be replaced by another of the same length, so the size alone does not say so.
+    A row an earlier fetcher wrote has no ETag; it stands unless a diff marks its key changed.
+    """
+    size, etag, changed = entry
+    if len(row) >= 9 and size is not None and row[7] != size:
+        return False
+    had = row[9] if len(row) >= 10 else ""
+    if had and etag:
+        return had == etag
+    return not changed
+
+
+def cache_rows(raw, listed):
+    """The rows of a cache's index that a parser may read, and the rows it must not.
+
+    Returns (fresh, stale). The fetcher stores a key and range in one place, so only the last row
+    of a place describes the bytes there. A row is fresh when its key is in the listing and it is
+    of the object the listing names; stale when the key is listed and the bytes are of another
+    object. With no listing to compare with (`listed` is None) every last row is fresh.
+    """
+    last = {}
+    with open(os.path.join(raw, "index.tsv")) as handle:
+        for line in handle:
+            row = line.rstrip("\n").split("\t")
+            if len(row) >= 4 and row[3] in ("ok", "empty", "missing", "replaced"):
+                last[row[2]] = row
+    fresh, stale = [], []
+    for row in last.values():
+        if row[3] not in ("ok", "empty"):
+            continue
+        if listed is None:
+            fresh.append(row)
+        elif row[1] in listed:
+            (fresh if names_listed_object(row, listed[row[1]]) else stale).append(row)
+    return fresh, stale
 
 
 def iter_raw(raw, kinds):
-    listed = listed_keys()
-    for line in open(os.path.join(raw, "index.tsv")):
-        p = line.rstrip("\n").split("\t")
-        if len(p) < 4 or p[0] not in kinds or (listed is not None and p[1] not in listed):
+    """The cached objects of these kinds that are the ones the listing names: (kind, key, bytes)."""
+    fresh, _ = cache_rows(raw, listed_keys())
+    for row in fresh:
+        if row[0] not in kinds:
             continue
-        if p[3] == "ok":
-            with open(os.path.join(raw, p[2]), "rb") as f:
-                yield p[0], p[1], f.read()
-        elif p[3] == "empty":
-            yield p[0], p[1], b""
+        if row[3] == "ok":
+            with open(os.path.join(raw, row[2]), "rb") as f:
+                yield row[0], row[1], f.read()
+        else:
+            yield row[0], row[1], b""
 
 
 def write_table(con, name, rows, cols):
