@@ -1,0 +1,22 @@
+cache_index	.cache/01019240-1df3-4c41-9203-7e7866950adb/index.lonely_joliot	187	
+cache_index	.cache/03e880ec-52e8-4382-b6e8-d1cfedc36b0d/index.fabulous_shaw	4777	
+cache_index	.cache/05aaedf8-4936-4c23-831e-fad7de5ae657/index.sarek_test_full_aws	4233	
+cache_entry	.cache/01019240-1df3-4c41-9203-7e7866950adb/0392e45d10fec8f37683dd35e9aca39c	2076	
+cache_entry	.cache/01019240-1df3-4c41-9203-7e7866950adb/1922f9ae87bd424f2081acf09c8fc471	1465	
+cache_entry	.cache/01019240-1df3-4c41-9203-7e7866950adb/2152a4e352c24c30817120e90fead1ce	2554	
+multiqc_data_json	airrflow/results-0bb3ca4c6763d56c612c8567cb8efb7e54923a5e/multiqc/multiqc_data/multiqc_data.json	2361635	65535
+multiqc_data_json	airrflow/results-132ab3d129c0df3f2de0ede7a7afaf549277c512/multiqc/multiqc_data/multiqc_data.json	12296523	65535
+multiqc_report_html	abotyper/results-aee78d1b6c12b9fa1070fb42dd9113715c34b966/qc_and_preprocessing/multiqc/multiqc_report.html	2553461	65535
+co2_summary	epitopeprediction/results-48f2eaaeb9b2226489d60a69ce1796c2db4642f2/pipeline_info/co2footprint_summary_2026-08-07_16-14-37.txt	1394	
+co2_trace	epitopeprediction/results-48f2eaaeb9b2226489d60a69ce1796c2db4642f2/pipeline_info/co2footprint_trace_2026-08-07_16-14-37.txt	13326	4095
+nextflow_dir_cache	hlatyping//.nextflow/cache/c2d4212b-7dc8-45a0-85a9-04fb1cc6e8f4/db/000003.log	4790	
+nextflow_dir_cache	hlatyping//.nextflow/cache/c2d4212b-7dc8-45a0-85a9-04fb1cc6e8f4/db/CURRENT	16	
+nextflow_dir_cache	hlatyping//.nextflow/cache/c2d4212b-7dc8-45a0-85a9-04fb1cc6e8f4/db/LOCK	0	
+nextflow_dir_cache	hlatyping//.nextflow/cache/c2d4212b-7dc8-45a0-85a9-04fb1cc6e8f4/db/MANIFEST-000002	50	
+nextflow_dir_cache	hlatyping//.nextflow/cache/c2d4212b-7dc8-45a0-85a9-04fb1cc6e8f4/index.furious_shirley	68	
+fusion_metrics	dev/work/architecture-smoke/39060202045-1/gpu/92/6adf1a34bdf6f37c17f508328fb002/.fusion/metrics.jsonl.gz	2982	
+fusion_metrics	dev/work/architecture-smoke/39060210357-1/arm/15/9575241ba6789101d8584af4b5e113/.fusion/metrics.jsonl.gz	2966	
+output_index	sarek/results-375c449933215d19e26f645fd61c5bc38580e2da/test_full_aws/multiqc/index.json	568	
+output_index	sarek/results-375c449933215d19e26f645fd61c5bc38580e2da/test_full_germline_aws/multiqc/index.json	595	
+command_env	ampliseq/results-992e6df34065067185b5e34665b5861b6827981d/pplace/epang/.command.env	48	
+command_env	ampliseq/results-b9bd579c0480ee23ecf24655f51c0c67777cd6b3/pplace/epang/.command.env	48	

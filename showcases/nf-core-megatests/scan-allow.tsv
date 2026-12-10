@@ -1,0 +1,16 @@
+# Expected hits of megatests/scan.py over the tracked files: made-up look-alikes in tests and fixtures,
+# and the files that spell the patterns. file<TAB>pattern<TAB>count. Anything else fails the scan.
+nextflow/run_files.py	webhook-field	2
+nextflow/tests/fixtures/bucket/rnaseq/results-1111111/pipeline_info/params_2026-01-10_08-00-41.json	webhook-field	1
+nextflow/tests/test_no_secrets.py	aws-signed-url	1
+nextflow/tests/test_register_runs.py	webhook-field	2
+nextflow/tests/test_run_files.py	aws-signed-url	1
+nextflow/tests/test_run_files.py	webhook-field	3
+showcases/nf-core-megatests/megatests/items/report_errors.py	webhook-field	1
+showcases/nf-core-megatests/megatests/scan.py	local-home-path	1
+showcases/nf-core-megatests/megatests/scan.py	seqera-token	1
+showcases/nf-core-megatests/megatests/scan.py	webhook-field	1
+showcases/nf-core-megatests/tests/fixtures/items.json	platform-api-address	1
+showcases/nf-core-megatests/tests/test_record_tools.py	other-webhook	1
+showcases/nf-core-megatests/tests/test_record_tools.py	slack-webhook	1
+showcases/nf-core-megatests/tests/test_record_tools.py	webhook-field	4

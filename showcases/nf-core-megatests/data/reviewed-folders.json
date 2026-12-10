@@ -1,0 +1,548 @@
+[
+ {
+  "key": "testing/",
+  "desc": "Work directory of test launches running small nf-core and hello-world test profiles, with Studio checkpoints and a RustQC benchmark, Sept-Dec 2026.",
+  "tags": "kind:work-directory, kind:platform-test",
+  "conf": "high"
+ },
+ {
+  "key": "testing/.studios/",
+  "desc": "Seqera Studios session checkpoints for a compute environment whose work directory is `testing/`, written Nov-Dec 2026.",
+  "tags": "kind:studios-checkpoint",
+  "conf": "high"
+ },
+ {
+  "key": "testing/rustqc-benchmark/",
+  "desc": "Results of a RustQC-versus-upstream-tools benchmark (RustQC 1.0.0 dev build and 0.2.1 on one GM12878 BAM, m5d.8xlarge), written 6 Dec 2026.",
+  "tags": "kind:benchmark, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "testing/.nextflow-launch/",
+  "desc": "Input files (minimal rnaseq FASTQs and samplesheets) read by the October 2026 test runs `distraught_fermat` and `cranky_sammet`.",
+  "tags": "kind:staged-inputs, kind:platform-test, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "testing/nextflow-launch/",
+  "desc": "Local input files uploaded for the 19 Oct 2026 test run `cranky_sammet` (same minimal rnaseq FASTQs as `testing/.nextflow-launch/`).",
+  "tags": "kind:staged-inputs, kind:platform-test, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rustqc-benchmarks/",
+  "desc": "Full-size runs of the RustQC-benchmarks pipeline comparing RustQC with the upstream RNA-seq QC tools on the HCC1395 tumor WTS sample (results, work directory and cached STAR index/BAM), Nov-Dec 2026.",
+  "tags": "kind:benchmark, pipeline:seqeralabs",
+  "conf": "high"
+ },
+ {
+  "key": "parabricks_benchmarks/",
+  "desc": "Benchmark of nf-core/rnaseq full-size test on CPU versus NVIDIA Parabricks GPU STAR (with and without RustQC), with the Parabricks-ready GRCh37 reference, May 2026.",
+  "tags": "kind:benchmark, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "node-red-tests/",
+  "desc": "Test runs that chained nf-core/fetchngs into nf-core/rnaseq on four ENCODE samples, May 2025; each of the four run sets holds the downloaded FASTQs.",
+  "tags": "kind:platform-test, kind:automation-demo, pipeline:fetchngs, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "output-records-parity-2026-09-26/",
+  "desc": "Parity test (26 Sep 2026) comparing nf-core/rnaseq dev with an 'output-records' branch, each on plain S3 and on Fusion, with md5 listings of every published file.",
+  "tags": "kind:platform-test, kind:parity-check, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "dev/",
+  "desc": "Development trial (17 Oct 2026) of a new megatest launch layout `dev/{work,results}/<pipeline>/<run-id>-<attempt>/<profile>/`, with one sarek full test and GPU/ARM compute-environment smoke tests.",
+  "tags": "kind:platform-test, kind:infra-staging, pipeline:sarek",
+  "conf": "high"
+ },
+ {
+  "key": "test-data/",
+  "desc": "Full-size test input for nf-core/deepmutscan (ENA PRJEB110196 GluePCA deep mutational scanning reads, samplesheet and manifest), uploaded 12 Nov 2026; objects are not anonymously readable.",
+  "tags": "kind:pipeline-input-data, pipeline:deepmutscan",
+  "conf": "medium"
+ },
+ {
+  "key": "methylseq_test_full/",
+  "desc": "An nf-core/methylseq 2.7.0-dev full-size test with bwameth (20 Oct 2024), in a top-level folder.",
+  "tags": "kind:ad-hoc-run, pipeline:methylseq",
+  "conf": "high"
+ },
+ {
+  "key": "bwameth_test_full/",
+  "desc": "An nf-core/methylseq 2.7.0-dev (0f930ac) full-size test with bwameth (21-22 Oct 2024), in a top-level folder.",
+  "tags": "kind:ad-hoc-run, pipeline:methylseq",
+  "conf": "high"
+ },
+ {
+  "key": "bismark_test_full/",
+  "desc": "An nf-core/methylseq 2.7.0-dev (0f930ac) full-size test with bismark (21-23 Oct 2024), in a top-level folder.",
+  "tags": "kind:ad-hoc-run, pipeline:methylseq",
+  "conf": "high"
+ },
+ {
+  "key": "cranky_sammet/",
+  "desc": "Results of the 19 Oct 2026 nf-core/rnaseq test-profile run `cranky_sammet`, in `<run name>/results`.",
+  "tags": "kind:platform-test, kind:run-named-outdir, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "distraught_fermat/",
+  "desc": "Run files of the failed 19 Oct 2026 nf-core/rnaseq test-profile run `distraught_fermat`, in `<run name>/results`.",
+  "tags": "kind:platform-test, kind:run-named-outdir, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "phil/",
+  "desc": "Work directory of hello-world and rnaseq-nf test runs of 27 Aug 2026.",
+  "tags": "kind:platform-test, kind:work-directory",
+  "conf": "high"
+ },
+ {
+  "key": "deleteme/",
+  "desc": "Folder named `deleteme` holding run reports of rnavar, sarek and abotyper test runs between Aug 2025 and Mar 2026.",
+  "tags": "kind:named-deleteme, kind:ad-hoc-run, pipeline:rnavar, pipeline:sarek, pipeline:abotyper",
+  "conf": "high"
+ },
+ {
+  "key": ".studios/",
+  "desc": "Checkpoint of one Seqera Studios session (3 Oct 2025).",
+  "tags": "kind:studios-checkpoint",
+  "conf": "high"
+ },
+ {
+  "key": "results/",
+  "desc": "Outputs of nf-canary compute-environment checks across S3/Fusion, CPU/GPU and spot/on-demand environments (13 Mar and 17 Oct 2026), including mock Fusion Doctor reports.",
+  "tags": "kind:platform-test",
+  "conf": "high"
+ },
+ {
+  "key": "nf-canary/",
+  "desc": "Zero-byte outputs of an nf-canary check run on 17 Oct 2026.",
+  "tags": "kind:platform-test",
+  "conf": "medium"
+ },
+ {
+  "key": "resource_optimizations/",
+  "desc": "Empty folder marker created 29 Oct 2025.",
+  "tags": "kind:folder-marker",
+  "conf": "high"
+ },
+ {
+  "key": "/",
+  "desc": "Zero-byte object with key `/`, created 20 Nov 2025.",
+  "tags": "kind:odd-key",
+  "conf": "high"
+ },
+ {
+  "key": "spatialtranscriptomics/",
+  "desc": "Test-profile results (5 Apr 2023) of nf-core/spatialtranscriptomics, the former name of nf-core/spatialvi.",
+  "tags": "kind:old-pipeline-name, pipeline:spatialvi",
+  "conf": "high"
+ },
+ {
+  "key": "pgdb/",
+  "desc": "Run reports of nf-core/pgdb 1.0.0 (27 Apr 2021), the former name of nf-core/proteogenomicsdb.",
+  "tags": "kind:old-pipeline-name, pipeline:proteogenomicsdb",
+  "conf": "high"
+ },
+ {
+  "key": "testpipeline/",
+  "desc": "AWS test results of nf-core/testpipeline, a pipeline used to test nf-core/tools and the template (2022-2026).",
+  "tags": "kind:infra-test, pipeline:testpipeline",
+  "conf": "medium"
+ },
+ {
+  "key": "rnaseq/input_data/",
+  "desc": "nf-core/rnaseq full-size test input: 16 ENCODE FASTQs (GM12878, K562, MCF7, H1) with md5s and a README, plus a minimal test copy (Mar-May 2023).",
+  "tags": "kind:pipeline-input-data, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "sarek/input/",
+  "desc": "Agilent SureSelect XT V6+UTR exome target BED used by the nf-core/sarek WES full-size test (uploaded Apr 2023).",
+  "tags": "kind:pipeline-input-data, kind:reference-data, pipeline:sarek",
+  "conf": "medium"
+ },
+ {
+  "key": "sarek/full-test-aws-sra",
+  "desc": "Empty pipeline_info marker of 10 Mar 2023 under `full-test-aws-sra`.",
+  "tags": "kind:folder-marker, pipeline:sarek",
+  "conf": "high"
+ },
+ {
+  "key": "sarek/results-s3:",
+  "desc": "sarek full-size test results for commit 8ccac7ad (13 Aug 2026), in a folder whose name has an S3 URL after `results-`.",
+  "tags": "kind:misdirected-outdir, pipeline:sarek",
+  "conf": "high"
+ },
+ {
+  "key": "rnavar/deleteme/",
+  "desc": "Folder named `deleteme` holding a full nf-core/rnavar 1.2.2 test run (BAMs and preprocessing for 8 ENCODE samples) from 4 Dec 2025.",
+  "tags": "kind:named-deleteme, kind:ad-hoc-run, pipeline:rnavar",
+  "conf": "high"
+ },
+ {
+  "key": "createpanelrefs/deleteme/",
+  "desc": "Folder named `deleteme` holding one nf-core/createpanelrefs run (5 Nov 2025) with an NA12878 BAM.",
+  "tags": "kind:named-deleteme, kind:ad-hoc-run, pipeline:createpanelrefs",
+  "conf": "high"
+ },
+ {
+  "key": "mag/full_test_data/",
+  "desc": "Reference databases for the nf-core/mag full-size test: GTDB-Tk releases 226 and 232, a CAT_pack nr database (Dec 2024) and a CheckM2 database (2025-2026).",
+  "tags": "kind:reference-data, pipeline:mag",
+  "conf": "high"
+ },
+ {
+  "key": "mag/release220/",
+  "desc": "Extracted GTDB-Tk release 220 database uploaded for nf-core/mag testing on 14 Jan 2025.",
+  "tags": "kind:reference-data, pipeline:mag",
+  "conf": "high"
+ },
+ {
+  "key": "mag/gtdbtk_r220_data.tar.gz",
+  "desc": "GTDB-Tk release 220 data archive uploaded for nf-core/mag testing on 9 Jan 2025.",
+  "tags": "kind:reference-data, pipeline:mag",
+  "conf": "high"
+ },
+ {
+  "key": "fetchngs/work-",
+  "desc": "Nextflow work directory of an nf-core/fetchngs AWS test from 2021-06, in the layout that keeps work-<commit> under the pipeline prefix.",
+  "tags": "kind:old-layout, kind:work-directory, pipeline:fetchngs",
+  "conf": "high"
+ },
+ {
+  "key": "hic/work-",
+  "desc": "Nextflow work directory of an nf-core/hic AWS test from 2021-05, in the layout that keeps work-<commit> under the pipeline prefix.",
+  "tags": "kind:old-layout, kind:work-directory, pipeline:hic",
+  "conf": "high"
+ },
+ {
+  "key": "nanoseq/work-",
+  "desc": "Nextflow work directory of an nf-core/nanoseq AWS test from 2021-11, in the layout that keeps work-<commit> under the pipeline prefix.",
+  "tags": "kind:old-layout, kind:work-directory, pipeline:nanoseq",
+  "conf": "high"
+ },
+ {
+  "key": "smrnaseq/work-",
+  "desc": "Nextflow work directory of an nf-core/smrnaseq AWS test from 2021-06, in the layout that keeps work-<commit> under the pipeline prefix.",
+  "tags": "kind:old-layout, kind:work-directory, pipeline:smrnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnafusion/references/",
+  "desc": "GRCh38/GENCODE v46 reference bundle (STAR, STAR-Fusion, FusionCatcher, Arriba, HGNC, fusion-report DBs) built for and read by the nf-core/rnafusion full-size tests (2025-2026).",
+  "tags": "kind:reference-data, pipeline:rnafusion",
+  "conf": "high"
+ },
+ {
+  "key": "scrnaseq/simpleaf/",
+  "desc": "Run files of two failed nf-core/scrnaseq full-test attempts with the simpleaf aligner (5 Oct 2025).",
+  "tags": "kind:ad-hoc-run, pipeline:scrnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "scrnaseq/results/",
+  "desc": "Run files of an aborted nf-core/scrnaseq dev simpleaf full test (9 Oct 2025) written to `results/dev/simpleaf`.",
+  "tags": "kind:ad-hoc-run, pipeline:scrnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "eager/ENA_Data_Fish/",
+  "desc": "Input reads and gadMor3 reference for the Viking-age Atlantic cod dataset (Star et al. 2017) used to benchmark nf-core/eager, uploaded Apr 2021.",
+  "tags": "kind:pipeline-input-data, kind:benchmark, pipeline:eager",
+  "conf": "medium"
+ },
+ {
+  "key": "eager/benchmark/",
+  "desc": "nf-core/eager benchmark outputs on the Viking-age cod ('vikingfish') dataset from summer 2020.",
+  "tags": "kind:benchmark, pipeline:eager",
+  "conf": "medium"
+ },
+ {
+  "key": "eager/paper/",
+  "desc": "MultiQC 1.10 report of the Barquera et al. 2020 re-analysis shown in the 2021 nf-core/eager paper.",
+  "tags": "kind:publication-artifact, pipeline:eager",
+  "conf": "high"
+ },
+ {
+  "key": "funcscan/run_fusion_V2-1.0.0/",
+  "desc": "Outputs of two nf-core/funcscan 1.0.1 full-size runs on 7 Mar 2023.",
+  "tags": "kind:ad-hoc-run, pipeline:funcscan",
+  "conf": "high"
+ },
+ {
+  "key": "nascent/GM_goldstandard/",
+  "desc": "nf-core/nascent results for a GM12878 sample (29 May 2025) kept under the name 'GM_goldstandard'.",
+  "tags": "kind:benchmark, kind:reference-result, pipeline:nascent",
+  "conf": "medium"
+ },
+ {
+  "key": "drop/input/",
+  "desc": "Full-size test input for nf-core/drop: 10 RNA-seq BAMs and an external gene-count table (Feb 2026).",
+  "tags": "kind:pipeline-input-data, pipeline:drop",
+  "conf": "medium"
+ },
+ {
+  "key": "drop/refs/",
+  "desc": "GRCh38.p14 (NCBI) genome and GENCODE v44 annotation read by the nf-core/drop full-size test (Feb 2026).",
+  "tags": "kind:reference-data, pipeline:drop",
+  "conf": "high"
+ },
+ {
+  "key": "scdownstream/base/",
+  "desc": "Base AnnData objects (4 Dec 2026) for the nf-core/scdownstream full-size 'sub' and 'extend' tests.",
+  "tags": "kind:pipeline-input-data, pipeline:scdownstream",
+  "conf": "medium"
+ },
+ {
+  "key": "multiplesequencealign/input_fasta/",
+  "desc": "Protein family FASTAs (20 Mar 2024) used as nf-core/multiplesequencealign full-test input.",
+  "tags": "kind:pipeline-input-data, pipeline:multiplesequencealign",
+  "conf": "medium"
+ },
+ {
+  "key": "multiplesequencealign/reference_aln/",
+  "desc": "Reference alignments (20 Mar 2024) for scoring nf-core/multiplesequencealign full-test alignments.",
+  "tags": "kind:pipeline-input-data, pipeline:multiplesequencealign",
+  "conf": "medium"
+ },
+ {
+  "key": "multiplesequencealign/structures/",
+  "desc": "Protein structures (20 Mar 2024) for the nf-core/multiplesequencealign full-test families.",
+  "tags": "kind:pipeline-input-data, pipeline:multiplesequencealign",
+  "conf": "medium"
+ },
+ {
+  "key": "epitopeprediction/netMHCpan/",
+  "desc": "GPG-encrypted NetMHCpan 4.2 Linux tarball (Jan 2026).",
+  "tags": "kind:licensed-software, pipeline:epitopeprediction",
+  "conf": "medium"
+ },
+ {
+  "key": "createtaxdb/input_data/",
+  "desc": "NCBI taxonomy, accession-to-taxid maps, MALT/MEGAN mapping files and ~90 bacterial genomes read by the nf-core/createtaxdb full-size test (uploaded Jun 2025 - Jul 2026).",
+  "tags": "kind:pipeline-input-data, pipeline:createtaxdb",
+  "conf": "high"
+ },
+ {
+  "key": "proteinfold/input_data/",
+  "desc": "ESM-2 and ESMFold model weights uploaded 8 May 2023 for nf-core/proteinfold testing.",
+  "tags": "kind:pipeline-input-data, pipeline:proteinfold, kind:model-weights",
+  "conf": "medium"
+ },
+ {
+  "key": "viralrecon/input_data/",
+  "desc": "Nanopore (fast5/fastq) and Illumina SARS-CoV-2 sequencing runs plus a Kraken2 human database, uploaded 17 Mar 2023 for nf-core/viralrecon full-size tests.",
+  "tags": "kind:pipeline-input-data, pipeline:viralrecon",
+  "conf": "medium"
+ },
+ {
+  "key": "hadge/input_data/",
+  "desc": "nf-core/hadge full-size test input (a cell BAM, RNA/HTO matrices, VCF, barcodes and samplesheet), uploaded 20 Apr 2026.",
+  "tags": "kind:pipeline-input-data, pipeline:hadge",
+  "conf": "medium"
+ },
+ {
+  "key": "genomeassembler/input/",
+  "desc": "Arabidopsis thaliana HiFi, ONT and Illumina reads with a provenance README, read by the nf-core/genomeassembler full-size test (uploaded Sep and Dec 2025).",
+  "tags": "kind:pipeline-input-data, pipeline:genomeassembler",
+  "conf": "high"
+ },
+ {
+  "key": "funcprofiler/input/",
+  "desc": "HUMAnN/MetaPhlAn and sourmash databases uploaded 20 May 2026 for nf-core/funcprofiler testing.",
+  "tags": "kind:pipeline-input-data, pipeline:funcprofiler, kind:reference-data",
+  "conf": "medium"
+ },
+ {
+  "key": "taxprofiler/input/",
+  "desc": "Full-size test reads and taxonomic-profiler databases for nf-core/taxprofiler, uploaded Jul 2025 - Jul 2026.",
+  "tags": "kind:pipeline-input-data, pipeline:taxprofiler, kind:reference-data",
+  "conf": "medium"
+ },
+ {
+  "key": "magmap/input/",
+  "desc": "Reference genomes and Prokka annotations used as nf-core/magmap full-size test input (Nov 2025 - Apr 2026).",
+  "tags": "kind:pipeline-input-data, pipeline:magmap",
+  "conf": "medium"
+ },
+ {
+  "key": "pixelator/input/",
+  "desc": "Four PNA sequencing FASTQs uploaded 14-15 Oct 2026 as nf-core/pixelator full-size test input.",
+  "tags": "kind:pipeline-input-data, pipeline:pixelator",
+  "conf": "medium"
+ },
+ {
+  "key": "seqsubmit/input/",
+  "desc": "Small assembly, bins and CAT database uploaded 31 Jul 2026 as nf-core/seqsubmit test input.",
+  "tags": "kind:pipeline-input-data, pipeline:seqsubmit",
+  "conf": "medium"
+ },
+ {
+  "key": "oncoanalyser/input/",
+  "desc": "Empty folder marker created 24 Aug 2026 under nf-core/oncoanalyser.",
+  "tags": "kind:pipeline-input-data, pipeline:oncoanalyser, kind:folder-marker",
+  "conf": "medium"
+ },
+ {
+  "key": "deepvariant/test_data/",
+  "desc": "HG002 chr20 BAM and GRCh38 reference (Dec 2020) uploaded for the now-archived nf-core/deepvariant.",
+  "tags": "kind:pipeline-input-data, pipeline:deepvariant",
+  "conf": "medium"
+ },
+ {
+  "key": "methylong/HG002_PAW70337_calls.sorted.bam",
+  "desc": "ONT (HG002) and PacBio Revio (HG003) BAMs uploaded under `methylong/` on 24 Apr 2025.",
+  "tags": "kind:pipeline-input-data, pipeline:methylong",
+  "conf": "medium"
+ },
+ {
+  "key": "methylseq/results-<commit\\|dev>-<aligner>-<CPU\\|ARM\\|GPU>",
+  "desc": "nf-core/methylseq full-size tests split by aligner and by CPU/ARM/GPU architecture (Jul 2025).",
+  "tags": "kind:results, pipeline:methylseq, kind:architecture-matrix",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-dev-star_rsem-x86_64",
+  "desc": "nf-core/rnaseq 3.21.0-dev full-size test with STAR+RSEM on x86_64, 1-3 Sep 2025.",
+  "tags": "kind:results, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-dev-star_salmon-x86_64",
+  "desc": "nf-core/rnaseq 3.21.0-dev full-size test with STAR+Salmon on x86_64, 1 Sep 2025.",
+  "tags": "kind:results, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-fusion-dupradar",
+  "desc": "nf-core/rnaseq 3.21.0-dev full-size test labeled 'fusion-dupradar' (20-21 Aug 2025).",
+  "tags": "kind:results, kind:ad-hoc-run, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-FINAL-FIX-TEST",
+  "desc": "Run files of an nf-core/rnaseq 3.21.0-dev full-size test labeled 'FINAL-FIX-TEST' (20 Aug 2025).",
+  "tags": "kind:results, kind:ad-hoc-run, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-paramsText-json-test",
+  "desc": "Run files of an nf-core/rnaseq full-size test labeled 'paramsText-json-test' (20 Aug 2025).",
+  "tags": "kind:results, kind:ad-hoc-run, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "rnaseq/results-test-full",
+  "desc": "nf-core/rnaseq 3.23.0-dev full-size test results by aligner (Jan-Feb 2026), in a folder named `results-test-full`.",
+  "tags": "kind:results, pipeline:rnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "sarek/results-deepsomatic",
+  "desc": "nf-core/sarek 3.11.0 full-size somatic test run with DeepSomatic and VEP only (22 Oct 2026).",
+  "tags": "kind:results, pipeline:sarek",
+  "conf": "high"
+ },
+ {
+  "key": "coproid/results-",
+  "desc": "nf-core/coproid full-size test results (18 Feb 2026), in a folder named `results-`.",
+  "tags": "kind:results, kind:misdirected-outdir, pipeline:coproid",
+  "conf": "high"
+ },
+ {
+  "key": "fetchngs/results-test-full-aspera",
+  "desc": "nf-core/fetchngs 1.12.0-dev full-size test downloading via Aspera (29 Jan 2024).",
+  "tags": "kind:results, pipeline:fetchngs",
+  "conf": "high"
+ },
+ {
+  "key": "fetchngs/results-test-full-force-ftp",
+  "desc": "nf-core/fetchngs 1.12.0-dev full-size test forcing FTP download (29 Jan 2024), the counterpart of results-test-full-aspera.",
+  "tags": "kind:results, pipeline:fetchngs",
+  "conf": "high"
+ },
+ {
+  "key": "airrflow/results-test-aws",
+  "desc": "nf-core/airrflow 4.4-dev full-size test results (Jan 2026), run with Fusion (paired with results-test-aws-nofusion).",
+  "tags": "kind:results, pipeline:airrflow",
+  "conf": "high"
+ },
+ {
+  "key": "airrflow/results-test-aws-nofusion",
+  "desc": "nf-core/airrflow 4.4-dev full-size test results from a compute environment without Fusion (16 Jan 2026).",
+  "tags": "kind:results, pipeline:airrflow",
+  "conf": "high"
+ },
+ {
+  "key": "airrflow/results-test-nofusion",
+  "desc": "nf-core/airrflow full-size test results from 2 Jun 2023 labeled 'nofusion'.",
+  "tags": "kind:results, pipeline:airrflow",
+  "conf": "medium"
+ },
+ {
+  "key": "metatdenovo/results-nofusion-2a51399ef548164750563a4bf581fa25a39770f8",
+  "desc": "nf-core/metatdenovo full-size test of one commit run without Fusion on 2026-03-11.",
+  "tags": "kind:results, pipeline:metatdenovo",
+  "conf": "medium"
+ },
+ {
+  "key": "rangeland/results-nofusion-7c5cb9593b80d2a3cdc8bcb14137722351644435",
+  "desc": "nf-core/rangeland full-size test of one commit run without Fusion on 2026-03-11.",
+  "tags": "kind:results, pipeline:rangeland",
+  "conf": "medium"
+ },
+ {
+  "key": "viralintegration/results-nofusion-70e558aaff836d43f5d662bf9c28414f4e6db642",
+  "desc": "nf-core/viralintegration full-size test of one commit run without Fusion on 2026-03-11.",
+  "tags": "kind:results, pipeline:viralintegration",
+  "conf": "medium"
+ },
+ {
+  "key": "proteinfamilies/results-dev-nfschema-fix",
+  "desc": "nf-core/proteinfamilies full-size test (1 Oct 2026) of a branch fixing nf-schema.",
+  "tags": "kind:results, pipeline:proteinfamilies",
+  "conf": "high"
+ },
+ {
+  "key": "rnafusion/results-pre-test-4.1.2",
+  "desc": "nf-core/rnafusion 4.1.2 pre-release full-size test (20 May 2026).",
+  "tags": "kind:results, pipeline:rnafusion",
+  "conf": "high"
+ },
+ {
+  "key": "rnafusion/results-test-4.0.0",
+  "desc": "Run files of an nf-core/rnafusion 4.0.0 full-size test (25 Sep 2025).",
+  "tags": "kind:results, pipeline:rnafusion",
+  "conf": "high"
+ },
+ {
+  "key": "taxprofiler/results-optimized-v2",
+  "desc": "nf-core/taxprofiler 1.2.4 full-size test labeled 'optimized-v2' (17 Sep 2025).",
+  "tags": "kind:results, kind:ad-hoc-run, pipeline:taxprofiler",
+  "conf": "high"
+ },
+ {
+  "key": "scrnaseq/results-simpleaf-dev",
+  "desc": "Run files of an nf-core/scrnaseq dev full-size test with the simpleaf aligner (10 Oct 2025).",
+  "tags": "kind:results, pipeline:scrnaseq",
+  "conf": "high"
+ },
+ {
+  "key": "hlatyping//",
+  "desc": "Nextflow cache and log files (21 Aug 2020) of an nf-core/hlatyping test, under a doubled slash.",
+  "tags": "kind:odd-key, kind:old-layout, pipeline:hlatyping",
+  "conf": "high"
+ },
+ {
+  "key": "createtaxdb/input_data/data/GCA_000008185.1/.s3cmd.ksptqoeg.tmp",
+  "desc": "Zero-byte s3cmd temporary file of 14 Jun 2025.",
+  "tags": "kind:odd-key, kind:upload-leftover",
+  "conf": "high"
+ }
+]

@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Synthetic test fixture in the shape of a Nextflow execution report. Not from a real run. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>[happy_noether] Nextflow Workflow Report</title></head>
+<body>
+<nav id="nf-report-navbar" class="navbar">
+  <span class="navbar-text">
+    [happy_noether]
+  </span>
+</nav>
+<div class="jumbotron mb-0"><div class="container">
+<h1 class="display-3">Nextflow workflow report</h1>
+<h2 class="text-muted mb-4"><samp>[happy_noether]</samp> </h2>
+<div class="alert alert-success mb-4">
+  Workflow execution completed successfully!
+</div>
+<dl>
+  <dt>Run times</dt>
+  <dd>
+    <span id="workflow_start">02-Feb-2026 10:30:08</span> - <span id="workflow_complete">02-Feb-2026 16:45:38</span>
+    (<span id="completed_fromnow"></span>duration: <strong>6h 15m 30s</strong>)
+  </dd>
+  <dl>
+    <div class="progress">
+      <div class="progress-bar bg-success" title="44 tasks succeeded"><span>&nbsp; 44 succeeded &nbsp;</span></div>
+      <div class="progress-bar bg-secondary" title="2 tasks were cached"><span>&nbsp; 2 cached &nbsp;</span></div>
+      <div class="progress-bar bg-warning" title="0 tasks failed and were ignored"><span>&nbsp; 0 ignored &nbsp;</span></div>
+      <div class="progress-bar bg-danger" title="0 tasks failed"><span>&nbsp; 0 failed (0 retries) &nbsp;</span></div>
+    </div>
+  </dl>
+  <dt>Nextflow command</dt>
+  <dd><pre class="nfcommand"><code>nextflow run example/rnaseq -name happy_noether -profile test_full -resume</code></pre></dd>
+</dl>
+<dl class="row small">
+  <dt class="col-sm-3">CPU-Hours</dt>
+  <dd class="col-sm-9"><samp>310.0</samp></dd>
+  <dt class="col-sm-3">Launch directory</dt>
+  <dd class="col-sm-9"><samp>/</samp></dd>
+  <dt class="col-sm-3">Work directory</dt>
+  <dd class="col-sm-9"><samp>s3://example-lab/work/rnaseq/work-2222222</samp></dd>
+  <dt class="col-sm-3">Project directory</dt>
+  <dd class="col-sm-9"><samp>/.nextflow/assets/example/rnaseq</samp></dd>
+  <dt class="col-sm-3">Script name</dt>
+  <dd class="col-sm-9"><samp>main.nf</samp></dd>
+  <dt class="col-sm-3">Workflow session</dt>
+  <dd class="col-sm-9"><code>0a1b2c3d-2222-4222-8333-444455556666</code></dd>
+  <dt class="col-sm-3">Workflow repository</dt>
+  <dd class="col-sm-9"><code>https://github.com/example/rnaseq</code>, revision <code>1.2.0</code> (commit hash <code>a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code>)</dd>
+  <dt class="col-sm-3">Workflow profile</dt>
+  <dd class="col-sm-9">test_full</dd>
+  <dt class="col-sm-3">Nextflow version</dt>
+  <dd class="col-sm-9">version 25.04.6, build 5953 (01-05-2025 10:00 UTC)</dd>
+</dl>
+</div></div>
+<script>window.data = {"trace": []};</script>
+</body>
+</html>

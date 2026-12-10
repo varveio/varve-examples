@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Synthetic test fixture in the shape of a Nextflow execution report. Not from a real run. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>[angry_bohr] Nextflow Workflow Report</title></head>
+<body>
+<nav id="nf-report-navbar" class="navbar">
+  <span class="navbar-text">
+    [angry_bohr]
+  </span>
+</nav>
+<div class="jumbotron mb-0"><div class="container">
+<h1 class="display-3">Nextflow workflow report</h1>
+<h2 class="text-muted mb-4"><samp>[angry_bohr]</samp> </h2>
+<div class="alert alert-danger mb-4">
+  <h4>Workflow execution completed unsuccessfully!</h4>
+  <p>The exit status of the task that caused the workflow execution to fail was: <code>137</code>.</p>
+  <p>The full error message was:</p>
+  <pre>Error executing process > 'EXAMPLE_RNASEQ:RNASEQ:STAR_ALIGN (SAMPLE_A)'
+
+Caused by:
+  Process `EXAMPLE_RNASEQ:RNASEQ:STAR_ALIGN (SAMPLE_A)` terminated with an error exit status (137)
+
+
+Command executed:
+
+  STAR --runThreadN 12
+
+Command exit status:
+  137
+
+Command output:
+  (empty)
+
+Work dir:
+  s3://example-lab/work/rnaseq/work-2222222/aa/bbccddeeff00112233445566778899
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`</pre>
+</div>
+<dl>
+  <dt>Run times</dt>
+  <dd>
+    <span id="workflow_start">01-Feb-2026 09:00:05</span> - <span id="workflow_complete">01-Feb-2026 09:04:10</span>
+    (<span id="completed_fromnow"></span>duration: <strong>4m 5s</strong>)
+  </dd>
+  <dl>
+    <div class="progress">
+      <div class="progress-bar bg-success" title="2 tasks succeeded"><span>&nbsp; 2 succeeded &nbsp;</span></div>
+      <div class="progress-bar bg-secondary" title="0 tasks were cached"><span>&nbsp; 0 cached &nbsp;</span></div>
+      <div class="progress-bar bg-warning" title="0 tasks failed and were ignored"><span>&nbsp; 0 ignored &nbsp;</span></div>
+      <div class="progress-bar bg-danger" title="1 tasks failed"><span>&nbsp; 1 failed (0 retries) &nbsp;</span></div>
+    </div>
+  </dl>
+  <dt>Nextflow command</dt>
+  <dd><pre class="nfcommand"><code>nextflow run example/rnaseq -name angry_bohr -profile test_full</code></pre></dd>
+</dl>
+<dl class="row small">
+  <dt class="col-sm-3">CPU-Hours</dt>
+  <dd class="col-sm-9"><samp>0.3 (41.0% failed)</samp></dd>
+  <dt class="col-sm-3">Launch directory</dt>
+  <dd class="col-sm-9"><samp>/</samp></dd>
+  <dt class="col-sm-3">Work directory</dt>
+  <dd class="col-sm-9"><samp>s3://example-lab/work/rnaseq/work-2222222</samp></dd>
+  <dt class="col-sm-3">Project directory</dt>
+  <dd class="col-sm-9"><samp>/.nextflow/assets/example/rnaseq</samp></dd>
+  <dt class="col-sm-3">Script name</dt>
+  <dd class="col-sm-9"><samp>main.nf</samp></dd>
+  <dt class="col-sm-3">Workflow session</dt>
+  <dd class="col-sm-9"><code>0a1b2c3d-2222-4222-8333-444455556666</code></dd>
+  <dt class="col-sm-3">Workflow repository</dt>
+  <dd class="col-sm-9"><code>https://github.com/example/rnaseq</code>, revision <code>1.2.0</code> (commit hash <code>a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code>)</dd>
+  <dt class="col-sm-3">Workflow profile</dt>
+  <dd class="col-sm-9">test_full</dd>
+  <dt class="col-sm-3">Nextflow version</dt>
+  <dd class="col-sm-9">version 25.04.6, build 5953 (01-05-2025 10:00 UTC)</dd>
+</dl>
+</div></div>
+<script>window.data = {"trace": []};</script>
+</body>
+</html>

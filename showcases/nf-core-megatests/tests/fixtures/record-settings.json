@@ -1,0 +1,80 @@
+{
+ "storage": {
+  "uri": "s3://example-megatests",
+  "region": "eu-west-1",
+  "slug": "megatests",
+  "anonymous": true,
+  "live_listing": false,
+  "inventory": false
+ },
+ "root_attributes": {
+  "source": "a made-up bucket for tests"
+ },
+ "featured_tags": [
+  "nf-core.pipeline"
+ ],
+ "header_attributes": [
+  "nextflow.latest-status",
+  "nextflow.cpu-hours"
+ ],
+ "expect": {
+  "paths": 10
+ },
+ "views": [
+  {
+   "slug": "failed-runs",
+   "title": "Failed runs, largest first",
+   "note": "Folders whose latest recorded run failed.",
+   "search": {
+    "view": "paths",
+    "q": "@nextflow.latest-status:failed",
+    "sort": "-size",
+    "cols": "t:nf-core.pipeline,a:error.process"
+   },
+   "question": "Which runs failed and still hold the most data?",
+   "answer": {
+    "top": "size",
+    "noun": "folders",
+    "lead": "largest",
+    "label": [
+     "tag:nf-core.pipeline"
+    ]
+   }
+  },
+  {
+   "slug": "runs-by-cpu-hours",
+   "title": "Runs by CPU hours",
+   "note": "The most compute first.",
+   "search": {
+    "view": "paths",
+    "q": "@nextflow.cpu-hours:*",
+    "sort": "-@nextflow.cpu-hours"
+   },
+   "question": "Which runs used the most CPU hours?",
+   "answer": {
+    "top": "@nextflow.cpu-hours",
+    "noun": "runs",
+    "lead": "most",
+    "label": [
+     "tag:nf-core.pipeline",
+     "attribute:nextflow.run-name"
+    ],
+    "unit": "CPU hours"
+   }
+  },
+  {
+   "slug": "by-pipeline",
+   "title": "Storage by pipeline",
+   "note": "Per pipeline.",
+   "search": {
+    "view": "paths",
+    "group": "t:nf-core.pipeline"
+   },
+   "question": "Which pipelines take the most space?",
+   "answer": {
+    "groups": "nf-core.pipeline",
+    "by": "paths"
+   }
+  }
+ ]
+}

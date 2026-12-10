@@ -1,0 +1,7 @@
+FASTQC:
+  fastqc: 0.12.1
+STAR_ALIGN:
+  star: 2.7.10a
+Workflow:
+  nf-core/rnaseq: v3.14.0
+  Nextflow: 25.04.6

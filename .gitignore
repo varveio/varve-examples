@@ -1,0 +1,11 @@
+# Working folders, caches and records. A working folder's raw cache holds a bucket's params
+# files as they are, and some hold credentials: never commit one.
+work/
+*.duckdb
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.tar.gz
+*.tar.zst

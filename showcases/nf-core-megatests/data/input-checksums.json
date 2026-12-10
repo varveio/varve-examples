@@ -1,0 +1,37 @@
+{
+ "about": "The inputs behind the pack of the record. None is in this repository: the listing is 112 MB and the raw files hold the bucket's params files as they are.",
+ "listing": {
+  "bucket": "s3://nf-core-awsmegatests",
+  "listed_at": "2026-12-06T18:20:35.429177Z",
+  "lister": "swath 0.5.0-rc.6",
+  "objects": 5003071,
+  "bytes": 63590848908489,
+  "list_requests": 6523,
+  "pages": 6215,
+  "manifest_digest": "sha256:1ad916056e3bdf9ce71b139ed7a055f7ac7f0cb35c83a727cdcf808b32fa0533",
+  "parts": [
+   {
+    "name": "data/part-00000.parquet",
+    "rows": 3078427,
+    "bytes": 70557093,
+    "sha256": "b7b1b6606c7af85e14907a95b2406c3a2403f1487869f7c3014ef1f07c046629"
+   },
+   {
+    "name": "data/part-00001.parquet",
+    "rows": 1924644,
+    "bytes": 45904013,
+    "sha256": "8ca23921407234e73a83803991122fe9c67db29b4075f51104fb169b529a9aaa"
+   }
+  ]
+ },
+ "items": {
+  "about": "Exported with record.py on 2026-12-09 from the record the hosted demo served, which the first build loaded on 2026-12-06. revise.py is applied to it.",
+  "paths": 36240,
+  "bytes": 47374940,
+  "sha256": "2877ba2a19e9e806d90480290d7c49dc1a91396e1e096fc19ff69ab210e3e686"
+ },
+ "raw_files_2026-12-06": {
+  "about": "The first build's cache of fetched run files was not kept. Its counts are in the README.",
+  "kept": false
+ }
+}

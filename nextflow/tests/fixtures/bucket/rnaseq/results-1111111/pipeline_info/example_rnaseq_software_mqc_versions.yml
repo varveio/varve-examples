@@ -1,0 +1,11 @@
+FASTQC:
+  fastqc: 0.12.1
+STAR_ALIGN:
+  star: 2.7.11b
+  samtools: "1.21"
+RSEM_CALCULATEEXPRESSION:
+  rsem: 1.3.1
+  star: 2.7.11b
+Workflow:
+  example/rnaseq: v1.2.0
+  Nextflow: 25.04.6

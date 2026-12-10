@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The released Varve the examples are tested with. Its archive is checked against the
+  # release's SHA256SUMS before use.
+  VARVE_VERSION: v0.1.0
+
+jobs:
+  example:
+    name: Nextflow example
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r nextflow/requirements-dev.txt
+      - name: Download Varve and check its checksum
+        run: |
+          base="https://github.com/varveio/varve/releases/download/$VARVE_VERSION"
+          curl -fsSL -o varve_linux_amd64.tar.gz "$base/varve_linux_amd64.tar.gz"
+          curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
+          grep ' varve_linux_amd64.tar.gz$' SHA256SUMS | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/varve" && tar -xzf varve_linux_amd64.tar.gz -C "$RUNNER_TEMP/varve"
+          echo "VARVE_BIN=$(find "$RUNNER_TEMP/varve" -type f -name varve | head -1)" >> "$GITHUB_ENV"
+      - run: make lint
+      - run: make test
+
+  demo-build:
+    name: Showcase checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: showcases/nf-core-megatests/requirements.txt
+      - run: pip install --require-hashes -r showcases/nf-core-megatests/requirements.txt
+      - name: Download Varve and check its checksum
+        run: |
+          base="https://github.com/varveio/varve/releases/download/$VARVE_VERSION"
+          curl -fsSL -o varve_linux_amd64.tar.gz "$base/varve_linux_amd64.tar.gz"
+          curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
+          grep ' varve_linux_amd64.tar.gz$' SHA256SUMS | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/varve" && tar -xzf varve_linux_amd64.tar.gz -C "$RUNNER_TEMP/varve"
+          echo "VARVE_BIN=$(find "$RUNNER_TEMP/varve" -type f -name varve | head -1)" >> "$GITHUB_ENV"
+      - run: make -C showcases/nf-core-megatests lint test
+      - name: Scan every tracked file for secrets
+        run: make -C showcases/nf-core-megatests scan

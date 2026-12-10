@@ -1,0 +1,8 @@
+{
+  "input": "https://example.org/samplesheets/full.csv",
+  "outdir": "s3://example-lab/rnaseq/results-1111111",
+  "genome": "GRCh38",
+  "aligner": "star_rsem",
+  "email": "someone@example.org",
+  "hook_url": "https://example.invalid/hook/NOT-A-REAL-SECRET"
+}

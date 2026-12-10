@@ -1,0 +1,196 @@
+{
+  "storage": {
+    "uri": "s3://nf-core-awsmegatests",
+    "region": "eu-west-1",
+    "slug": "megatests",
+    "anonymous": true,
+    "live_listing": false
+  },
+  "require_query": true,
+  "root_attributes": {
+    "source": "s3://nf-core-awsmegatests (eu-west-1)",
+    "derived.from": "bucket inventory; nf-co.re catalog and docs; pipeline_info and task metadata files"
+  },
+  "featured_tags": [
+    "nf-core.pipeline",
+    "area",
+    "data.kind",
+    "tool"
+  ],
+  "header_attributes": [
+    "nextflow.latest-status",
+    "nextflow.failed-in",
+    "nextflow.started",
+    "nextflow.variants-with-later-runs",
+    "nextflow.duration-s",
+    "nextflow.cpu-hours",
+    "nextflow.runs",
+    "nextflow.runs-succeeded",
+    "task.exit-code",
+    "task.realtime-s",
+    "task.peak-rss-bytes"
+  ],
+  "views": [
+    {
+      "slug": "one-results-folder",
+      "title": "A results folder and its run",
+      "question": "Which run is recorded in this folder?",
+      "note": "One results folder, with what the record says of its latest Nextflow run.",
+      "search": {
+        "view": "paths",
+        "q": "path:rnasplice/results-dev/"
+      },
+      "answer": {
+        "text": "rnasplice dev branch: its run, failing task and work directory"
+      }
+    },
+    {
+      "slug": "recent-runs",
+      "title": "Results folders by latest run, newest first",
+      "question": "Which results folders have the most recent runs?",
+      "note": "The latest recorded run of each results folder, newest start first. The time is the run's own start, from its Nextflow report or trace name, never a file's date.",
+      "search": {
+        "view": "paths",
+        "q": "(direct:folder.kind:results-folder OR direct:folder.kind:results-variant) @nextflow.started:*",
+        "sort": "-@nextflow.started",
+        "cols": "t:nf-core.pipeline,t:nextflow.variant,a:nextflow.started,a:nextflow.run-name,a:nextflow.latest-status,a:nextflow.failure,a:nextflow.duration-s,a:nextflow.work-dir,a:error.task-dir"
+      },
+      "answer": {
+        "top": "@nextflow.started",
+        "noun": "results folders",
+        "lead": "latest",
+        "label": [
+          "tag:nf-core.pipeline"
+        ]
+      }
+    },
+    {
+      "slug": "work-and-results",
+      "title": "Work and results",
+      "question": "How much is work, and how much is results?",
+      "note": "The bucket's storage by area: published results, Nextflow work folders, and the rest.",
+      "search": {
+        "view": "paths",
+        "group": "t:area",
+        "measure": "size"
+      },
+      "answer": {
+        "groups": "area",
+        "by": "size"
+      }
+    },
+    {
+      "slug": "where-the-space-goes",
+      "title": "Storage by pipeline, results and work",
+      "question": "Which pipelines hold the most data, results and work together?",
+      "note": "Each pipeline's storage, split into published results, Nextflow work folders and the rest.",
+      "search": {
+        "view": "paths",
+        "group": "t:nf-core.pipeline",
+        "across": "t:area"
+      },
+      "answer": {
+        "groups": "nf-core.pipeline",
+        "by": "size",
+        "prefix": "results, work and the rest"
+      }
+    },
+    {
+      "slug": "failed-recently",
+      "title": "Failed runs whose task folder is in the listing",
+      "question": "Which failed runs still have the failing task's folder?",
+      "note": "Results folders whose latest recorded run failed and whose failing task's folder is in the listing, the most recent first. Most failed runs' task folders are not in the listing.",
+      "search": {
+        "view": "paths",
+        "q": "(direct:folder.kind:results-folder OR direct:folder.kind:results-variant) @nextflow.latest-status:failed @error.task-dir:*",
+        "sort": "-@nextflow.started",
+        "cols": "a:nextflow.failed-in,a:error.task-dir,a:nextflow.started"
+      },
+      "answer": {
+        "top": "@nextflow.started",
+        "noun": "results folders",
+        "lead": "latest",
+        "label": [
+          "tag:nf-core.pipeline"
+        ]
+      }
+    },
+    {
+      "slug": "why-runs-failed",
+      "title": "Failed runs by failure class",
+      "question": "How do the failed runs' reports read?",
+      "note": "Results folders whose latest recorded run failed, ordered by how the failure reads. The class is a reading of an exit code or a message; the basis column says which.",
+      "search": {
+        "view": "paths",
+        "q": "(direct:folder.kind:results-folder OR direct:folder.kind:results-variant) @nextflow.latest-status:failed",
+        "sort": "@nextflow.failure",
+        "cols": "a:nextflow.failure,a:nextflow.failure-basis,a:error.reason,a:nextflow.failed-in"
+      },
+      "answer": {
+        "count": "nextflow.failure",
+        "noun": "results folders"
+      }
+    },
+    {
+      "slug": "tasks-by-peak-memory",
+      "title": "Tasks by peak memory",
+      "question": "Which tasks reached the highest peak memory?",
+      "note": "Task folders with a recorded peak memory, the highest first.",
+      "search": {
+        "view": "paths",
+        "q": "folder.kind:task @task.peak-rss-bytes:*",
+        "sort": "-@task.peak-rss-bytes",
+        "cols": "t:nf-core.pipeline,t:tool,t:nextflow.task-status,a:task.peak-rss-bytes,a:task.realtime-s,a:task.command"
+      },
+      "answer": {
+        "top": "@task.peak-rss-bytes",
+        "noun": "task folders",
+        "lead": "highest",
+        "label": [
+          "tag:tool"
+        ]
+      }
+    },
+    {
+      "slug": "data-kinds",
+      "title": "Storage by kind of data",
+      "question": "What kinds of data take the most space?",
+      "note": "Folders grouped by the kind of data they mostly hold, from file names.",
+      "search": {
+        "view": "paths",
+        "q": "data.kind:*",
+        "group": "t:data.kind",
+        "measure": "size"
+      },
+      "answer": {
+        "groups": "data.kind",
+        "by": "size"
+      }
+    },
+    {
+      "slug": "failed-runs",
+      "title": "Largest results folders whose latest run failed",
+      "question": "Which results folders whose latest run failed hold the most data?",
+      "note": "Results folders whose latest recorded run failed, the largest first. The size is everything now in the folder, whichever run put it there.",
+      "search": {
+        "view": "paths",
+        "q": "(direct:folder.kind:results-folder OR direct:folder.kind:results-variant) @nextflow.latest-status:failed",
+        "sort": "-size",
+        "cols": "t:nf-core.pipeline,a:nextflow.failure,a:nextflow.failed-in,a:nextflow.duration-s,a:nextflow.work-dir,a:error.task-dir"
+      },
+      "answer": {
+        "top": "size",
+        "noun": "results folders",
+        "lead": "largest",
+        "label": [
+          "tag:nf-core.pipeline"
+        ]
+      }
+    }
+  ],
+  "start_folder": {
+    "path": "rnasplice/results-dev/",
+    "layouts": 15
+  },
+  "root_description": "The nf-core community's public bucket of full-size pipeline test outputs on AWS. Each results folder carries its latest recorded Nextflow run; start with rnasplice/results-dev/."
+}

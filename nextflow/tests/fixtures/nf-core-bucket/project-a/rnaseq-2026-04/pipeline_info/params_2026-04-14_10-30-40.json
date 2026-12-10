@@ -1,0 +1,6 @@
+{
+  "input": "s3://example-lab/project-a/samplesheet.csv",
+  "outdir": "s3://example-lab/project-a/rnaseq-2026-04",
+  "genome": "GRCh38",
+  "aligner": "star_salmon"
+}

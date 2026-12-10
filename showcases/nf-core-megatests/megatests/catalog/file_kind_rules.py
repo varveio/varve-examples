@@ -1,0 +1,120 @@
+"""File-kind taxonomy rules. First match wins. field: 'n' = lower-cased file name, 'p' = lower-cased full key.
+Each rule: (kind, data_kind_group, field, regex, edam_format, edam_data, note)
+EDAM ids: terms seen on matching nf-core module output patterns in components.json where possible;
+those marked in EDAM_CURATED were picked from the EDAM table (edamontology.org/EDAM.tsv) because no module carries them.
+"""
+R = [
+ # ---- Nextflow / platform infrastructure -------------------------------------------------
+ ('folder_marker', 'nextflow-infra', 'n', r'^$', None, None, 'zero-byte "folder/" placeholder key'),
+ ('fusion_fs_helper', 'nextflow-infra', 'p', r'/\.fusion/|/\.fusion\.(log|symlinks)$', None, None, 'Fusion file-system snapshots, tmp spill, logs inside task folders'),
+ ('nf_task_helper', 'nextflow-infra', 'n', r'^\.command\.[a-z]+$|^\.exitcode$', None, None, 'Nextflow task wrapper (.command.run/.sh/.log/.err/.out/.trace/.begin/.env, .exitcode)'),
+ ('nf_cache_misc', 'nextflow-infra', 'p', r'(^|/)\.nextflow/|^\.cache/|^\.studios/|(^|/)collect-file/', None, None, 'Nextflow cache and collectFile outputs'),
+ ('nf_pipeline_info', 'run-provenance', 'p', r'/pipeline_info/', None, None, 'pipeline_info: execution report/timeline/trace, params, software versions'),
+ ('versions_yml', 'run-provenance', 'n', r'^versions\.yml$', 'format_3750', None, 'per-task tool versions'),
+ # ---- QC reports
+ ('multiqc_report', 'qc-report', 'p', r'/multiqc[^/]*/|/multiqc[^/]*\.(html|parquet)$', 'format_2331', None, 'MultiQC report + multiqc_data/plots'),
+ ('fastqc_report', 'qc-report', 'n', r'_fastqc\.(html|zip)$|_fastqc/', 'format_2331', None, 'FastQC html + zip'),
+ # ---- temp/scratch written by tools
+ ('scratch_temp', 'scratch-temp', 'p', r'\.tmp\d*$|\.tmpdir/|/workspace/pyflow\.data/|/_tmp', None, None, 'tool scratch (Strelka/Manta workspace, tmp)'),
+ # ---- reference indexes
+ ('star_index', 'reference-index', 'n', r'^(sa|genome|saindex|chrname\.txt|chrnamelength\.txt|chrstart\.txt|chrlength\.txt|genomeparameters\.txt|sjdblist\.out\.tab|sjdbinfo\.txt|exoninfo\.tab|transcriptinfo\.tab|geneinfo\.tab|exongetrinfo\.tab|sjdblist\.fromgtf\.out\.tab)$', None, 'data_3210', 'STAR genome index (SA, Genome, SAindex, chr*.txt)'),
+ ('bwa_index', 'reference-index', 'n', r'\.(amb|ann|bwt|pac|sa|0123|bwt\.2bit\.64)$', None, 'data_3210', 'BWA / BWA-MEM2 index'),
+ ('bowtie_index', 'reference-index', 'n', r'\.(bt2l?|ebwtl?)$', None, 'data_3210', 'Bowtie / Bowtie2 index'),
+ ('hisat2_index', 'reference-index', 'n', r'\.ht2l?$', None, 'data_3210', 'HISAT2 index'),
+ ('minimap2_index', 'reference-index', 'n', r'\.(mmi|mm2)$', None, 'data_3210', 'minimap2 index'),
+ ('salmon_index', 'reference-index', 'n', r'^(ctable|ctg_offsets|mphf|pos|rank|refaccumlengths|reflengths|refseq|seq|complete_ref_lens|eqtable)\.bin$', None, 'data_3210', 'Salmon / piscem index'),
+ ('kallisto_index', 'reference-index', 'p', r'kallisto[^/]*/[^/]*\.idx$|\.kallisto\.idx$|/kallisto$', None, 'data_3210', 'kallisto index'),
+ ('fasta_index', 'reference-index', 'n', r'\.(fai|gzi)$', 'format_3326', None, 'samtools faidx / bgzip index'),
+ ('sequence_dict', 'reference-index', 'n', r'\.dict$', None, None, 'Picard/GATK sequence dictionary'),
+ ('aligner_index_other', 'reference-index', 'p', r'\.sdf/|/ultra_index/|gridsscache$|\.(unik|uniki|ssi|lastdb|prj|suf|bck|des|tis|sds|tis|ssp)$|/bismark_index/|/bisulfite_genome/|/index/(chr|ens)|\.(index|ectab|mphf|fmi|seq|ti|grp|chrlist|idx\.fa|transcripts\.fa|2bit|nsq|nin|nhr|ndb|not|ntf|nto|psq|pin|phr)$', None, 'data_3210', 'other aligner/genome indexes (RTG SDF, uLTRA, GRIDSS, LAST, bismark, miso)'),
+ ('taxonomic_db', 'reference-database', 'p', r'\.(dmnd|k2d|kdb|cfr|kmer_distrib|syldb|accession2taxid|dmp|hibf|abin|rma6|meta)$|/taxdb$|malt_index/|\.cache\d+$|kmcp|ganon|metaphlan|/cat_pack/|krakenuniq|centrifuge', None, None, 'DIAMOND/Kraken2/KrakenUniq/Centrifuge/MALT/MetaCache/KMCP databases + taxonomy dumps'),
+ ('kmer_db', 'reference-database', 'p', r'\.jf$|\.meryl/|\.merylindex$|\.merylData$|\.kmc_(pre|suf)$', None, None, 'k-mer count databases (Jellyfish, Meryl, KMC)'),
+ ('annotation_cache', 'reference-database', 'p', r'vep_cache|/snpeff_cache|snpeff_db|/vep/|/annovar', None, None, 'VEP / snpEff caches'),
+ ('hmm_db', 'reference-database', 'n', r'\.(hmm|h3[fimp])$', None, None, 'HMM profile libraries'),
+ # ---- alignments
+ ('bam', 'alignments', 'n', r'\.bam$', 'format_2572', None, 'BAM alignments'),
+ ('cram', 'alignments', 'n', r'\.cram$', 'format_3462', None, 'CRAM alignments'),
+ ('sam', 'alignments', 'n', r'\.sam(\.gz)?$', 'format_2573', None, 'SAM alignments'),
+ ('alignment_index', 'alignments', 'n', r'\.(bai|crai)$|\.bam\.csi$|\.cram\.csi$', 'format_3327', None, 'BAM/CRAM index (.bai/.crai/.csi)'),
+ ('genome_alignment_maf', 'alignments', 'p', r'pairgenomealign/.*\.maf(\.gz)?$', 'format_3008', None, 'whole-genome pairwise alignments (Multiple Alignment Format)'),
+ ('pileup', 'alignments', 'n', r'\.(m?pileup)(\.gz)?$', 'format_3015', None, 'samtools (m)pileup'),
+ ('hic_pairs', 'hic', 'n', r'\.(pairs|pairsam)(\.gz)?$|\.(allvalidpairs|validpairs)$', None, None, 'Hi-C read pairs'),
+ ('hic_contact_matrix', 'hic', 'n', r'\.(cool|mcool|hic)$', None, None, 'Hi-C contact matrices'),
+ # ---- reads
+ ('fastq', 'reads', 'n', r'\.(fastq|fq)(\.gz|\.bz2|\.zst)?$', 'format_1930', None, 'FASTQ reads'),
+ ('raw_signal', 'reads', 'n', r'\.(fast5|pod5|bcl|cbcl|sra)$', None, None, 'raw instrument signal (ONT fast5/pod5, Illumina bcl, SRA)'),
+ # ---- variants
+ ('vcf', 'variants', 'n', r'\.vcf(\.gz|\.bgz)?$', 'format_3016', None, 'VCF / gVCF variant calls'),
+ ('bcf', 'variants', 'n', r'\.bcf$', 'format_3020', None, 'BCF variant calls'),
+ ('tabix_index', 'variants', 'n', r'\.tbi$', 'format_3700', None, 'tabix index (mostly .vcf.gz.tbi)'),
+ ('csi_index', 'variants', 'n', r'\.csi$', None, None, 'CSI coordinate index'),
+ ('genomicsdb', 'variants', 'p', r'/genomicsdb/|\.tdb$|__consolidation_lock$', None, None, 'GATK GenomicsDB workspace (TileDB)'),
+ ('mutation_maf', 'variants', 'n', r'\.maf(\.gz)?$', None, None, 'Mutation Annotation Format (somatic)'),
+ ('cnv_segments', 'variants', 'n', r'\.(cnr|cns|cnn|seg)$', None, None, 'copy-number bins/segments (CNVkit etc.)'),
+ ('dv_examples', 'ml-intermediate', 'n', r'\.tfrecord', None, None, 'DeepVariant examples / gVCF tfrecords'),
+ # ---- sequences & assemblies
+ ('protein_fasta', 'sequences', 'n', r'\.faa(\.gz)?$', 'format_1929', None, 'protein FASTA'),
+ ('assembly_fasta', 'assemblies', 'p', r'(assembl|contig|scaffold|/bins?/|binning|megahit|spades|flye|hifiasm|canu|unicycler|trinity|ragtag|pilon|links|medaka|polish|/abacas/)[^/]*/.*\.(fa|fasta|fna|fas|ffn|fsa)(\.gz|\.bz2)?$|(contigs|scaffolds|assembly|p_ctg|a_ctg)[^/]*\.(fa|fasta|fna)(\.gz)?$', 'format_1929', None, 'assembly contigs/scaffolds/bins FASTA (path heuristic)'),
+ ('reference_fasta', 'reference-genome', 'p', r'(refer|genome|/ref/|/ref_|igenomes|ncbi|ensembl|gencode)[^/]*/.*\.(fa|fasta|fna|fas)(\.gz|\.bz2)?$|(genome|reference|grch|grcm|hg19|hg38|primary_assembly|toplevel)[^/]*\.(fa|fasta|fna)(\.gz)?$', 'format_1929', None, 'reference genome / transcriptome FASTA (path heuristic)'),
+ ('sequence_fasta', 'sequences', 'n', r'\.(fa|fasta|fna|fas|ffn|fsa|frn|mfa)(\.gz|\.bz2)?$', 'format_1929', None, 'other nucleotide FASTA'),
+ ('assembly_graph', 'assemblies', 'n', r'\.gfa(\.gz)?$|\.agp$', 'format_3975', None, 'assembly graphs (GFA) / AGP'),
+ ('assembly_intermediate', 'assemblies', 'n', r'\.(ec|ovlp\.source|ovlp\.reverse)\.bin$|\.abacas\.bin$', 'format_2333', None, 'assembler binary intermediates (hifiasm .ec/.ovlp bin)'),
+ ('genbank', 'annotation', 'n', r'\.(gbk|gbff|gb|embl)(\.gz)?$', 'format_1936', None, 'GenBank records'),
+ ('submission_sqn', 'annotation', 'n', r'\.(sqn|tbl)$', None, None, 'NCBI submission/feature-table (Prokka)'),
+ ('msa_tree', 'sequences', 'n', r'\.(aln|afa|sto|stockholm|phy|phylip|msa|nwk|newick|tree|treefile|dnd|phyloxml|jplace)(\.gz)?$', None, None, 'multiple sequence alignments / trees'),
+ ('structure', 'sequences', 'n', r'\.(pdb|cif|mmcif)(\.gz)?$', 'format_1476', None, 'protein structures'),
+ # ---- annotation & intervals
+ ('gtf', 'annotation', 'n', r'\.gtf(\.gz)?$', 'format_2306', None, 'GTF gene annotation'),
+ ('gff3', 'annotation', 'n', r'\.gff3(\.gz)?$', 'format_1975', None, 'GFF3 annotation'),
+ ('gff', 'annotation', 'n', r'\.gff(\.gz)?$', 'format_2305', None, 'GFF annotation'),
+ ('peaks', 'intervals', 'n', r'\.(narrowpeak|broadpeak|gappedpeak)(\.gz)?$', 'format_3613', None, 'ChIP/ATAC peaks (ENCODE peak format)'),
+ ('bed', 'intervals', 'n', r'\.bed(\.gz)?$|\.bed12$|\.interval_list$|\.bedpe$', 'format_3003', None, 'BED / interval lists'),
+ # ---- coverage tracks
+ ('bigwig', 'coverage-tracks', 'n', r'\.(bigwig|bw)$', 'format_3006', None, 'bigWig coverage'),
+ ('bedgraph', 'coverage-tracks', 'n', r'\.(bedgraph|bdg|bg)(\.gz)?$', 'format_3583', None, 'bedGraph coverage (incl. methylation CpG bedGraph)'),
+ ('wig', 'coverage-tracks', 'n', r'\.wig(\.gz)?$', 'format_3005', None, 'WIG'),
+ ('bigbed', 'coverage-tracks', 'n', r'\.(bigbed|bb)$', 'format_3004', None, 'bigBed'),
+ ('deeptools_matrix', 'coverage-tracks', 'n', r'\.mat\.gz$|\.npz$', None, None, 'deepTools computeMatrix'),
+ ('methylation_calls', 'methylation', 'n', r'\.cov(\.gz)?$|cx_report|cpg_report|cytosine_report|\.methylkit|\.bedmethyl(\.gz)?$|_mbias', None, None, 'Bismark/MethylDackel coverage & cytosine reports'),
+ # ---- quantification / expression
+ ('transcript_quant', 'quantification', 'n', r'^quant(\.genes)?\.sf$|\.sf$|\.(genes|isoforms)\.results$|^abundance\.(tsv|h5)$|\.featurecounts\.(txt|tsv)(\.summary)?$|\.counts?\.(txt|tsv)$', 'format_3475', None, 'per-sample quantification (Salmon quant.sf, RSEM, kallisto, featureCounts)'),
+ ('expression_matrix', 'quantification', 'n', r'(gene|transcript|isoform)[s]?_(counts|tpm|lengths|length_scaled|scaled|fpkm)|(counts|tpm|cpm|fpkm)[^/]*\.(tsv|csv|txt)(\.gz)?$', 'format_3475', None, 'merged count/TPM matrices'),
+ ('r_object', 'quantification', 'n', r'\.(rds|rdata|rda)$', None, None, 'R serialized objects (Seurat/SCE/DESeq2 etc.)'),
+ ('anndata', 'single-cell', 'n', r'\.(h5ad|h5mu)$', 'format_3590', None, 'AnnData/MuData (HDF5)'),
+ ('sparse_matrix', 'single-cell', 'n', r'\.mtx(\.gz)?$|^(barcodes|features|genes)\.tsv(\.gz)?$', 'format_3916', None, 'Matrix Market count matrix + barcodes/features'),
+ ('loom', 'single-cell', 'n', r'\.loom$', 'format_3913', None, 'Loom'),
+ ('sc_map_intermediate', 'single-cell', 'n', r'\.(rad|bus|pxl)$|permit_map\.bin$', None, None, 'alevin-fry RAD, kallisto BUS, pixelator PXL'),
+ ('hdf5', 'single-cell', 'n', r'\.(h5|hdf5|hd5)$', 'format_3590', None, 'other HDF5'),
+ ('zarr', 'images', 'p', r'\.zarr/', 'format_3915', None, 'Zarr arrays'),
+ ('parquet', 'tables', 'n', r'\.parquet$', None, None, 'Parquet tables'),
+ ('splicing_model', 'quantification', 'n', r'\.miso$|\.pickle$|\.(psi|psivec|ioe|ioi|rmats|dpsi)$|\.ctab$', None, None, 'splicing estimates (MISO, SUPPA, rMATS) and ballgown ctab tables'),
+ # ---- mass spec
+ ('ms_spectra', 'mass-spec', 'n', r'\.(mzml|mzxml|raw|mgf)$', 'format_3244', None, 'mass spectra (mzML etc.)'),
+ ('ms_identifications', 'mass-spec', 'n', r'\.(idxml|featurexml|consensusxml|mztab|mzid|osw|pqp|pepxml|tsv\.quantms)$', 'format_3764', None, 'OpenMS/quantms identification & quant XML'),
+ # ---- images & plots
+ ('microscopy_image', 'images', 'n', r'\.(ome\.)?tiff?$', 'format_3591', None, 'TIFF / OME-TIFF images'),
+ ('plot_png', 'plots', 'n', r'\.png$', 'format_3603', None, 'PNG plots'),
+ ('plot_pdf', 'plots', 'n', r'\.pdf$', 'format_3508', None, 'PDF plots/reports'),
+ ('plot_svg', 'plots', 'n', r'\.svg$', 'format_3604', None, 'SVG plots'),
+ ('plot_jpeg', 'plots', 'n', r'\.(jpe?g|gif)$', 'format_3579', None, 'JPEG/GIF images'),
+ # ---- reports, tables, logs
+ ('html_report', 'qc-report', 'n', r'\.html?$', 'format_2331', None, 'HTML reports'),
+ ('json', 'tables', 'n', r'\.json(\.gz)?$', 'format_3464', None, 'JSON metrics/metadata'),
+ ('yaml', 'tables', 'n', r'\.ya?ml$', 'format_3750', None, 'YAML'),
+ ('tsv', 'tables', 'n', r'\.(tsv|tab|xls|table|fmt7|arf|outfmt6)(\.gz)?$', 'format_3475', None, 'TSV tables'),
+ ('csv', 'tables', 'n', r'\.csv(\.gz)?$', 'format_3752', None, 'CSV tables'),
+ ('xlsx', 'tables', 'n', r'\.xlsx$', 'format_3620', None, 'Excel'),
+ ('qc_metrics_text', 'qc-report', 'n', r'\.(stats|flagstat|idxstats|metrics|summary|qc|mosdepth\..*|dist\.txt|hist)$|\.(stats|metrics)\.txt$|_metrics$', 'format_2330', None, 'QC metric text files'),
+ ('log', 'logs', 'n', r'\.(log|err|out)(\.gz)?$|\.log\.txt$', 'format_2330', None, 'tool logs'),
+ ('text', 'tables', 'n', r'\.(txt|report)(\.gz)?$', 'format_2330', None, 'plain text'),
+ # ---- archives, code, models, db
+ ('archive_tar', 'archives', 'n', r'\.(tar\.gz|tgz|tar|tar\.bz2|tar\.xz|tar\.zst)$', None, None, 'tar archives'),
+ ('archive_zip', 'archives', 'n', r'\.zip$', 'format_3987', None, 'ZIP archives'),
+ ('code_asset', 'software', 'n', r'\.(py|pyc|so|r|sh|pl|jar|js|css|map|qmd|ipynb|nf|config|groovy|c|h|java|txt\.py)$', None, None, 'scripts, libraries, web assets'),
+ ('ml_model_array', 'ml-intermediate', 'n', r'\.(pt|ckpt|keras|onnx|pkl|npy|joblib|safetensors|model)$', None, None, 'ML models / numpy arrays'),
+ ('database_file', 'reference-database', 'n', r'\.(db|sqlite|sqlite3|dbm|duckdb)$', None, None, 'SQLite/other DB files'),
+ ('gzip_other', 'archives', 'n', r'\.(gz|bz2|xz|zst)$', 'format_3989', None, 'other compressed files'),
+ ('binary_other', 'other', 'n', r'\.(bin|dat|idx|img)$', 'format_2333', None, 'other binaries'),
+ ('no_extension', 'other', 'n', r'^[^.]+$', None, None, 'no extension (various)'),
+]
+EDAM_CURATED = {'format_3008', 'format_3015', 'format_3613', 'format_3004', 'format_3244', 'format_3764', 'format_3579', 'format_3326', 'format_2305', 'format_1476', 'format_3913'}

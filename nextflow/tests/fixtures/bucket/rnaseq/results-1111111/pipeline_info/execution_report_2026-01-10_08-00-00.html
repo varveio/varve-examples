@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Synthetic test fixture in the shape of a Nextflow execution report. Not from a real run. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>[sleepy_curie] Nextflow Workflow Report</title></head>
+<body>
+<nav id="nf-report-navbar" class="navbar">
+  <span class="navbar-text">
+    [sleepy_curie]
+  </span>
+</nav>
+<div class="jumbotron mb-0"><div class="container">
+<h1 class="display-3">Nextflow workflow report</h1>
+<h2 class="text-muted mb-4"><samp>[sleepy_curie]</samp> </h2>
+<div class="alert alert-danger mb-4">
+  <h4>Workflow execution completed unsuccessfully!</h4>
+  <p>The exit status of the task that caused the workflow execution to fail was: <code>null</code>.</p>
+  <p>The full error message was:</p>
+  <pre>Error executing process > 'EXAMPLE_RNASEQ:RNASEQ:QUANTIFY:RSEM_CALCULATEEXPRESSION (SAMPLE_B)'
+
+Caused by:
+  Job attempt duration exceeded timeout
+
+
+Command executed:
+
+  rsem-calculate-expression --num-threads 12 SAMPLE_B.bam index SAMPLE_B
+
+Command exit status:
+  null
+
+Command output:
+  (empty)
+
+Work dir:
+  s3://example-lab/work/rnaseq/work-1111111/39/e227717d851ac8df4dd3f5c2773b6d
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`</pre>
+</div>
+<dl>
+  <dt>Run times</dt>
+  <dd>
+    <span id="workflow_start">10-Jan-2026 08:00:12</span> - <span id="workflow_complete">10-Jan-2026 12:30:42</span>
+    (<span id="completed_fromnow"></span>duration: <strong>4h 30m 30s</strong>)
+  </dd>
+  <dl>
+    <div class="progress">
+      <div class="progress-bar bg-success" title="41 tasks succeeded"><span>&nbsp; 41 succeeded &nbsp;</span></div>
+      <div class="progress-bar bg-secondary" title="0 tasks were cached"><span>&nbsp; 0 cached &nbsp;</span></div>
+      <div class="progress-bar bg-warning" title="0 tasks failed and were ignored"><span>&nbsp; 0 ignored &nbsp;</span></div>
+      <div class="progress-bar bg-danger" title="1 tasks failed"><span>&nbsp; 1 failed (0 retries) &nbsp;</span></div>
+    </div>
+  </dl>
+  <dt>Nextflow command</dt>
+  <dd><pre class="nfcommand"><code>nextflow run example/rnaseq -name sleepy_curie -profile test_full -r 1.2.0 --outdir s3://example-lab/rnaseq/results-1111111</code></pre></dd>
+</dl>
+<dl class="row small">
+  <dt class="col-sm-3">CPU-Hours</dt>
+  <dd class="col-sm-9"><samp>212.4 (18.2% failed)</samp></dd>
+  <dt class="col-sm-3">Launch directory</dt>
+  <dd class="col-sm-9"><samp>/</samp></dd>
+  <dt class="col-sm-3">Work directory</dt>
+  <dd class="col-sm-9"><samp>s3://example-lab/work/rnaseq/work-1111111</samp></dd>
+  <dt class="col-sm-3">Project directory</dt>
+  <dd class="col-sm-9"><samp>/.nextflow/assets/example/rnaseq</samp></dd>
+  <dt class="col-sm-3">Script name</dt>
+  <dd class="col-sm-9"><samp>main.nf</samp></dd>
+  <dt class="col-sm-3">Workflow session</dt>
+  <dd class="col-sm-9"><code>0a1b2c3d-1111-4222-8333-444455556666</code></dd>
+  <dt class="col-sm-3">Workflow repository</dt>
+  <dd class="col-sm-9"><code>https://github.com/example/rnaseq</code>, revision <code>1.2.0</code> (commit hash <code>a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4</code>)</dd>
+  <dt class="col-sm-3">Workflow profile</dt>
+  <dd class="col-sm-9">test_full</dd>
+  <dt class="col-sm-3">Nextflow version</dt>
+  <dd class="col-sm-9">version 25.04.6, build 5953 (01-05-2025 10:00 UTC)</dd>
+</dl>
+</div></div>
+<script>window.data = {"trace": []};</script>
+</body>
+</html>
