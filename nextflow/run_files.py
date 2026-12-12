@@ -343,13 +343,14 @@ def parse_versions(text: str) -> list[tuple[str | None, str, str]]:
     rows: list[tuple[str | None, str, str]] = []
     process: str | None = None
     for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
             continue
         indented = line[0] in " \t"
-        key, colon, value = line.strip().partition(":")
-        if not colon:
+        pair = _split_yaml_mapping(stripped)
+        if pair is None:
             continue
-        key, value = _unquote(key), _unquote(value.split(" #", 1)[0])
+        key, value = pair
         if not indented and not value:
             process = key
         elif indented and process is not None:
@@ -360,11 +361,64 @@ def parse_versions(text: str) -> list[tuple[str | None, str, str]]:
     return rows
 
 
-def _unquote(text: str) -> str:
-    text = text.strip()
-    if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"":
-        return text[1:-1]
-    return text
+def _scan_quoted(text: str) -> tuple[str, str] | None:
+    """Read one YAML single- or double-quoted scalar from the start of ``text``."""
+    quote = text[0]
+    chars: list[str] = []
+    i = 1
+    while i < len(text):
+        ch = text[i]
+        if quote == '"' and ch == "\\" and i + 1 < len(text):
+            nxt = text[i + 1]
+            chars.append({"n": "\n", "t": "\t", "r": "\r", '"': '"', "\\": "\\"}.get(nxt, nxt))
+            i += 2
+        elif quote == "'" and ch == "'" and i + 1 < len(text) and text[i + 1] == "'":
+            chars.append("'")
+            i += 2
+        elif ch == quote:
+            return "".join(chars), text[i + 1 :]
+        else:
+            chars.append(ch)
+            i += 1
+    return None
+
+
+def _split_yaml_mapping(stripped: str) -> tuple[str, str] | None:
+    """Split one ``key: value`` YAML line, preserving colons in quoted or qualified keys."""
+    if stripped[0] in "'\"":
+        parsed = _scan_quoted(stripped)
+        if parsed is None:
+            return None
+        key, rest = parsed
+        rest = rest.lstrip(" \t")
+        if not rest.startswith(":"):
+            return None
+        raw_value = rest[1:]
+    else:
+        sep = -1
+        for i, ch in enumerate(stripped):
+            if ch == ":" and (i + 1 == len(stripped) or stripped[i + 1] in " \t"):
+                sep = i
+                break
+        if sep < 0:
+            return None
+        key = stripped[:sep].strip()
+        raw_value = stripped[sep + 1 :]
+    return key, _yaml_value(raw_value)
+
+
+def _yaml_value(raw: str) -> str:
+    value = raw.strip()
+    if not value or value.startswith("#"):
+        return ""
+    if value[0] in "'\"":
+        parsed = _scan_quoted(value)
+        if parsed is not None:
+            scalar, rest = parsed
+            rest = rest.lstrip(" \t")
+            if not rest or rest.startswith("#"):
+                return scalar
+    return re.split(r"[ \t]+#", value, maxsplit=1)[0].strip()
 
 
 def software_list(rows: Iterable[tuple[str | None, str, str]]) -> list[str]:
