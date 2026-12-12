@@ -76,7 +76,8 @@ relative path under `TARGET`. Nothing is hard-wired to nf-core's `results-<commi
 | run files in a folder with another name | pass `--info-dir NAME` |
 
 The scripts read only local copies and write only to the Varve record on your machine. They never
-change the bucket.
+change the bucket. To try the full flow offline without AWS access, point `register_runs.py` at the
+bundled made-up bucket in [`tests/fixtures/bucket`](tests/fixtures/bucket), as shown below.
 
 ### What you get
 
@@ -240,7 +241,13 @@ a params file and a software versions file, to `<outdir>/pipeline_info/`. For an
 point the two options at a `pipeline_info/` folder under your output directory, or pass
 `--info-dir` with the name you use.
 
-### Parameters and secrets
+### Parameters, confidentiality and secrets
+
+Core Varve (`varve refresh`) reads storage metadata only (keys, sizes, timestamps, storage classes)
+and never opens file contents. These scripts are an adapter on top of Varve: `fetch_run_files.py`
+downloads Nextflow's run files from `pipeline_info/`, and `register_runs.py` reads them locally.
+Execution reports, error messages and paths can contain internal names or command output, so review
+what was written to your record before sharing it.
 
 Parameter files can hold credentials such as webhook addresses and tokens, and e-mail addresses. The script
 copies the values of four parameters (`input`, `genome`, `aligner`, `tools`) and nothing else.
@@ -253,7 +260,9 @@ asked for, and so is any value shaped like a credential or a signed URL. Keep th
 - **Reused output directories.** Nextflow writes into an output directory as often as it is
   launched there. The scripts describe the *latest recorded run* in a folder and count the
   launches found (`nextflow.runs-recorded`). They do not say which run wrote which file, and a
-  folder's size is everything in it now.
+  folder's size is everything in it now. A folder whose latest recorded run failed can still hold
+  outputs from an earlier successful run: treat it as a candidate to inspect, not proof the folder
+  is safe to delete.
 - **Which files are one launch.** A report and a trace are one launch when their names carry the
   same time stamp, as Nextflow and nf-core write them (`execution_report_2026-01-10_08-00-00.html`).
   File modification times are never used: a copy changes them. Files without a time stamp are
@@ -286,6 +295,13 @@ asked for, and so is any value shaped like a credential or a signed URL. Keep th
 [`showcases/nf-core-megatests/`](../showcases/nf-core-megatests/) is a separate, much larger thing: the build of the
 record the hosted demo serves, for nf-core's public test bucket. It is a worked case, not a
 template, and nothing above depends on it.
+
+| Capability | `register_runs.py` | `+ --nf-core` | `showcases/nf-core-megatests/` |
+|---|---|---|---|
+| Latest recorded run facts (status, duration, CPU hours, failure, work dir, software versions, allow-listed params) | Yes | Yes | Yes |
+| `nf-core.pipeline`, `nf-core.release`, `nf-core.ref`, output docs link | — | Yes (from run files, no network) | Yes (from bucket layout + nf-co.re catalog) |
+| Output-folder descriptions matched from nf-core docs, module tags, EDAM vocabulary | — | — | Yes (bespoke to this bucket) |
+| Work-directory task-folder inspection (`.command.*`, peak memory) and BAM/CRAM/VCF header reads | — | — | Yes (bespoke to this bucket) |
 
 ## Credit and independence
 

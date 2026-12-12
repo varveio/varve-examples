@@ -105,6 +105,39 @@ def test_versions(fixture_bucket):
     assert nf.parse_versions("fastqc: 0.12.1\nmultiqc: '1.25'\n") == [(None, "fastqc", "0.12.1"), (None, "multiqc", "1.25")]
 
 
+def test_versions_qualified_and_quoted_keys():
+    yaml_text = (
+        '"NFCORE_RNASEQ:RNASEQ:FASTQC":\n'
+        "  fastqc: 0.12.1\n"
+        "'NFCORE_RNASEQ:RNASEQ:STAR_ALIGN': # inline comment\n"
+        '  samtools: "1.21"\n'
+        '  "tool:cli": "1.0:beta # keep hash" # strip comment\n'
+        "NFCORE_RNASEQ:RNASEQ:MULTIQC:\n"
+        "  multiqc: '1.25' # trailing comment\n"
+        "Workflow:\n"
+        "  nf-core/rnaseq: v3.14.0\n"
+    )
+    rows = nf.parse_versions(yaml_text)
+    assert rows == [
+        ("NFCORE_RNASEQ:RNASEQ:FASTQC", "fastqc", "0.12.1"),
+        ("NFCORE_RNASEQ:RNASEQ:STAR_ALIGN", "samtools", "1.21"),
+        ("NFCORE_RNASEQ:RNASEQ:STAR_ALIGN", "tool:cli", "1.0:beta # keep hash"),
+        ("NFCORE_RNASEQ:RNASEQ:MULTIQC", "multiqc", "1.25"),
+        ("Workflow", "nf-core/rnaseq", "v3.14.0"),
+    ]
+    assert nf.software_list(rows) == [
+        "fastqc 0.12.1",
+        "multiqc 1.25",
+        "nf-core/rnaseq v3.14.0",
+        "samtools 1.21",
+        "tool:cli 1.0:beta # keep hash",
+    ]
+    assert nf.parse_versions('"a\\"b:c": "1\\"2"\n\'it\'\'s:key\': \'1\'\'2\'\n') == [
+        (None, 'a"b:c', '1"2'),
+        (None, "it's:key", "1'2"),
+    ]
+
+
 def test_failure_classes():
     assert nf.failure_class("Job attempt duration exceeded timeout") == "timeout"
     assert nf.failure_class("Process `X` terminated with an error exit status (137)") == "out-of-memory"
@@ -215,6 +248,16 @@ def test_a_trace_with_unfinished_tasks_has_no_outcome(tmp_path):
     assert "nextflow.failure" not in item["attributes"]
     assert item["attributes"]["nextflow.latest-status"] == "unknown"
     assert "its outcome is not recorded" in item["description"]
+
+
+def test_trace_skips_blank_lines_and_iec_sizes(tmp_path):
+    body = TRACE_HEAD + "1\tab/cdef01\tQC (S1)\tCOMPLETED\t0\t10s\t2\n\n"
+    tasks = nf.parse_trace(body)
+    assert len(tasks) == 1
+    assert nf.nbytes("2.5 GiB") == int(2.5 * (1 << 30))
+    assert nf.nbytes("512 KiB") == 512 * (1 << 10)
+    item = trace_only(tmp_path, body)
+    assert item["attributes"]["nextflow.latest-status"] == "succeeded"
 
 
 def test_a_file_that_is_not_a_trace_has_no_outcome(tmp_path):
