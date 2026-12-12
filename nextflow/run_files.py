@@ -26,7 +26,14 @@ from typing import Iterable
 # ---------------------------------------------------------------------------- units
 
 _SECONDS = {"ms": 0.001, "s": 1, "m": 60, "h": 3600, "d": 86400}
-_BYTES = {"B": 1, "KB": 1 << 10, "MB": 1 << 20, "GB": 1 << 30, "TB": 1 << 40, "PB": 1 << 50}
+_BYTES = {
+    "B": 1,
+    "KB": 1 << 10, "KiB": 1 << 10,
+    "MB": 1 << 20, "MiB": 1 << 20,
+    "GB": 1 << 30, "GiB": 1 << 30,
+    "TB": 1 << 40, "TiB": 1 << 40,
+    "PB": 1 << 50, "PiB": 1 << 50,
+}
 
 
 def seconds(text: str | None) -> float | None:
@@ -45,7 +52,7 @@ def seconds(text: str | None) -> float | None:
 
 
 def nbytes(text: str | None) -> int | None:
-    """Read a Nextflow size: ``1.2 GB``, ``512 B``, or raw bytes. ``-`` is None."""
+    """Read a Nextflow size: ``1.2 GB``, ``2.5 GiB``, ``512 B``, or raw bytes. ``-`` is None."""
     if text is None:
         return None
     text = text.strip()
@@ -53,7 +60,7 @@ def nbytes(text: str | None) -> int | None:
         return None
     if re.fullmatch(r"[0-9]+", text):
         return int(text)
-    match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*(B|KB|MB|GB|TB|PB)", text)
+    match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*(B|Ki?B|Mi?B|Gi?B|Ti?B|Pi?B)", text)
     return int(float(match.group(1)) * _BYTES[match.group(2)]) if match else None
 
 
@@ -270,6 +277,8 @@ def parse_trace(text: str) -> list[dict]:
         return cells[index] if index is not None and index < len(cells) else None
 
     for line in lines[1:]:
+        if not line.strip():
+            continue
         cell = functools.partial(value, line.split("\t"))
         name = cell("name") or ""
         match = re.match(r"(.+?)(?: \((.*)\))?$", name)

@@ -250,6 +250,16 @@ def test_a_trace_with_unfinished_tasks_has_no_outcome(tmp_path):
     assert "its outcome is not recorded" in item["description"]
 
 
+def test_trace_skips_blank_lines_and_iec_sizes(tmp_path):
+    body = TRACE_HEAD + "1\tab/cdef01\tQC (S1)\tCOMPLETED\t0\t10s\t2\n\n"
+    tasks = nf.parse_trace(body)
+    assert len(tasks) == 1
+    assert nf.nbytes("2.5 GiB") == int(2.5 * (1 << 30))
+    assert nf.nbytes("512 KiB") == 512 * (1 << 10)
+    item = trace_only(tmp_path, body)
+    assert item["attributes"]["nextflow.latest-status"] == "succeeded"
+
+
 def test_a_file_that_is_not_a_trace_has_no_outcome(tmp_path):
     with pytest.raises(ValueError):
         nf.parse_trace("some\tother\ttable\n1\t2\t3\n")
