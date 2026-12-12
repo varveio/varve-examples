@@ -299,7 +299,7 @@ template, and nothing above depends on it.
 | Capability | `register_runs.py` | `+ --nf-core` | `showcases/nf-core-megatests/` |
 |---|---|---|---|
 | Latest recorded run facts (status, duration, CPU hours, failure, work dir, software versions, allow-listed params) | Yes | Yes | Yes |
-| `nf-core.pipeline`, `nf-core.release`, `nf-core.ref`, output docs link (from run files, no network) | — | Yes | Yes |
+| `nf-core.pipeline`, `nf-core.release`, `nf-core.ref`, output docs link | — | Yes (from run files, no network) | Yes (from bucket layout + nf-co.re catalog) |
 | Output-folder descriptions matched from nf-core docs, module tags, EDAM vocabulary | — | — | Yes (bespoke to this bucket) |
 | Work-directory task-folder inspection (`.command.*`, peak memory) and BAM/CRAM/VCF header reads | — | — | Yes (bespoke to this bucket) |
 
