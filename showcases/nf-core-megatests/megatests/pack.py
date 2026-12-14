@@ -30,7 +30,7 @@ import record as rec
 MAX_ARCHIVE_BYTES = 1610612736  # 1.5 GiB compressed
 MAX_TOTAL_BYTES = 3 * (1 << 30)  # the archive and its unpacked files together
 NAME = re.compile(r"^[A-Za-z0-9._-]+$")
-SCHEMA_VERSION = 1  # the schema of Varve 0.1.x; a server refuses a record at another version
+SCHEMA_VERSION = 2  # the record schema of Varve 0.3.0; a server refuses a record at another version
 
 
 def validate_home(home: str, names: list[str], need_inventory: bool = True) -> list[str]:
