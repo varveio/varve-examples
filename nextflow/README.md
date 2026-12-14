@@ -39,7 +39,7 @@ Varve has no Nextflow code. Everything Nextflow-specific is in this folder.
 ## Use it on your own Nextflow bucket
 
 You need Python 3.10 or later (standard library only), [Varve](https://varve.io/docs/guide/install)
-v0.2.0, and, for a bucket, the AWS CLI.
+v0.3.0, and, for a bucket, the AWS CLI.
 
 ```sh
 # 1  Add the bucket to Varve. This lists nothing; list permission is enough later.
@@ -82,7 +82,7 @@ bundled made-up bucket in [`tests/fixtures/bucket`](tests/fixtures/bucket), as s
 ### What you get
 
 This is the output on the made-up bucket in [`tests/fixtures/bucket`](tests/fixtures/bucket), which
-has two pipelines and five runs, with Varve v0.2.0. The end-to-end test registers the same bucket
+has two pipelines and five runs, with Varve v0.3.0. The end-to-end test registers the same bucket
 and checks these values.
 
 ```console
@@ -164,14 +164,15 @@ script keeps their text and still updates the tags and attributes.
 
 ### Which Varve
 
-The scripts are tested with **Varve v0.2.0**. Its query language filters and sorts by attribute
+The scripts are tested with **Varve v0.3.0**. Its query language filters and sorts by attribute
 (`varve find lab: -q '@nextflow.cpu-hours:>100' --sort @nextflow.cpu-hours`), and its UI shows
 durations and sizes by key suffix (`4h 30m`), `nextflow.work-dir` and `error.task-dir` as links
 to those folders, a query bar, attribute columns and saved views. `varve show` prints the stored
 value, so `nextflow.duration-s` reads `16230` there.
 
-v0.1.0 stores and prints the same record but filters and groups by tag only, so it cannot list
-the failed runs. A record written with it opens in v0.2.0 as it is.
+A record written with v0.1.0 or v0.2.0 keeps what they registered: the first v0.3.0 command that
+opens it upgrades it in place, and the earlier releases refuse it afterwards. Back it up first if
+you might go back.
 [docs/conventions.md](docs/conventions.md) has the conventions.
 
 ### How the facts map to Varve

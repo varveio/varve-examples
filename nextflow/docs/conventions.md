@@ -63,15 +63,11 @@ the same storage as a link to that folder when the record has the storage.
 These are naming conventions, not a schema. A key that follows none shows its value as it is.
 The UI formats by suffix; `varve show` and JSON output print the stored value.
 
-### Varve v0.2.0 and v0.1.0
+### Which Varve
 
-Everything on this page is in Varve v0.2.0, which the scripts are tested with. A record written
-with v0.1.0 opens in v0.2.0 as it is; nothing has to be registered again.
-
-v0.1.0 stores and prints the same tags and attributes, but it has no query language, so it
-cannot filter or sort by an attribute: `varve find` there filters and groups by tag only. Its UI
-shows attribute values as stored, without the formatting and links above, and does not read the
-`ui.*` settings below. Since the scripts write the facts of a run as attributes, use v0.2.0.
+The scripts are tested with Varve v0.3.0. A record written with v0.1.0 or v0.2.0 is upgraded in
+place by the first v0.3.0 command that opens it; nothing has to be registered again, and the
+earlier releases refuse the record afterwards.
 
 ## Descriptions and who wrote them
 

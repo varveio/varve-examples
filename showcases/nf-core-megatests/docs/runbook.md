@@ -127,4 +127,5 @@ interrupted fetch resumes: run the same command again. Keep `WORK`.
 ## After a new Varve release
 
 Rebuild the pack with the new binary: a record is at one schema version and a server refuses
-another. Run the tests against it (`VARVE_BIN=… make test`) and open the views.
+another. If the release changes the schema, set `SCHEMA_VERSION` in `megatests/pack.py` to it.
+Run the tests against it (`VARVE_BIN=… make test`) and open the views.

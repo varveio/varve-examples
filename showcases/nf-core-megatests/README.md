@@ -102,17 +102,20 @@ bucket, but it needs inputs that are not in this repository and are not publishe
 checked. Whether these inputs will be published is not decided.
 
 ```sh
-export VARVE_BIN=/path/to/varve            # v0.2.0, or the release the server will run
+export VARVE_BIN=/path/to/varve            # v0.3.0, which the server must run too
 
 make record  WORK=work ITEMS=items.json BASE_HOME=base-home   # revise, load, check: about 6 minutes
 make compare WORK=work REFERENCE=reference.json               # against an export of the served record
 make pack    WORK=work NAME=nf-core-2026-12-09-main-fa5263d-7 # the archive and its manifest
 ```
 
-**Which Varve.** The record and its saved views need the query language, so the build needs
-Varve v0.2.0; CI runs the tests with it. The pack behind the demo was made with a build of
-`main` at `fa5263d`, shortly before that release, which is why its name carries the commit;
-the record passes `check` with v0.2.0 unchanged.
+**Which Varve.** The record and its saved views need the query language, and `pack` accepts
+only a record at the schema of Varve v0.3.0, so the build needs v0.3.0; CI runs the tests with
+it. A record written with an earlier release is upgraded in place by the first v0.3.0 command
+that opens it, and earlier releases refuse it afterwards; the stages from `home` on open only
+their copy of the base home, `WORK/home`. The pack behind the demo was made with a build of
+`main` at `fa5263d`, shortly before v0.2.0, which is why its name carries the commit; it has not
+been rebuilt or checked with v0.3.0.
 
 Every stage from `revise` on runs `varve` with no credentials and a proxy that refuses every
 connection, and the record it writes has live listing turned off, so neither the build nor a
