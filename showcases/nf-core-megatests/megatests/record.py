@@ -129,6 +129,10 @@ def view_answer(record: "Record", slug: str, view: dict) -> str | None:
         show = human_bytes if by == "size" else (lambda count: f"{count:,}")
         found = record.json(*base, "--group-by", spec["groups"], "--group-sort", by, "--group-limit", "1000")
         group = found["groups"][spec["groups"]]
+        if by == "size" and any(value.get("without_stored_totals_count") or value.get("size_bytes") is None for value in group["values"]):
+            # A size Varve does not know is null, never 0 B. Varve 0.4 sizes a group from the stored
+            # totals of the inventory in use, which only an analysis writes.
+            raise VarveError(f"{spec['groups']}: a size is unknown; if the inventory in use has no stored totals, run `varve inventory analyze {slug}`")
         values = [value for value in group["values"] if value.get("value") not in (None, "")]
         untagged = len(group["values"]) - len(values)
         values.sort(key=lambda value: (-(value.get(field) or 0), value["value"]))

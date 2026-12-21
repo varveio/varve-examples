@@ -22,7 +22,7 @@ the `varve` binary with no credentials and a proxy that refuses every connection
 | 4 | joins | `make items`: joins | stages 2 and 3 | docs sections matched to output folders, tasks matched to modules |
 | 5 | build | `make items`: build | stages 2–4, `data/reviewed-folders.json` | `WORK/build/out/items.json` |
 | 6 | revise | `make revise` | items | `WORK/items.json`, `WORK/revise-report.json` |
-| 7 | load | `make home load` | `BASE_HOME`, `WORK/items.json`, `data/record-settings.json` | `WORK/home`, `WORK/loaded.json` |
+| 7 | load | `make home analyze load` | `BASE_HOME`, `WORK/items.json`, `data/record-settings.json` | `WORK/home` (with its listing's stored totals, Varve 0.4 on), `WORK/loaded.json` |
 | 8 | check | `make check` | `WORK/home` | a pass or fail per check |
 | 9 | pack | `make pack` | `WORK/home` | `WORK/pack/NAME.tar.gz`, `NAME.manifest.json` |
 
@@ -103,6 +103,10 @@ registers every item in batches under 800 KB. `varve register -f` measures each 
 the inventory, so sizes and file counts come with the load. A reload with `--previous` keeps
 descriptions a person changed, removes keys the build no longer sets and unregisters paths that
 are gone. `--dry-run` asks Varve what each batch would do and writes nothing.
+
+`make analyze`, which `record` and `update` run before `load`, stores the totals of the listing in
+use (`varve inventory analyze`, Varve 0.4 on). Varve 0.4 sizes a group only from them, and the
+saved views' answers are sizes of groups; `load` refuses an unknown size rather than write 0 B.
 
 ## 8 Check (`check.py`) and scan (`scan.py`)
 

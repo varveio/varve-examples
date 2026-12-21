@@ -9,7 +9,7 @@ RUN     = $(PYTHON) $(HERE)megatests/pipeline.py
 FLAGS   = --work $(WORK) $(if $(BASE_HOME),--base-home $(BASE_HOME)) $(if $(LISTING),--listing $(LISTING)) $(if $(ITEMS),--items $(ITEMS)) \
           $(if $(REFERENCE),--reference $(REFERENCE)) $(if $(NAME),--name $(NAME)) $(if $(INPUTS),--inputs $(INPUTS)) \
           $(if $(filter yes,$(DRY_RUN)),--dry-run) $(if $(filter yes,$(NO_EXPECT)),--no-expect)
-STAGES  = plan items revise home load check export compare manifest pack taxonomy record
+STAGES  = plan items revise home analyze load check export compare manifest pack taxonomy record
 
 .PHONY: help list fetch update lint test scan $(STAGES)
 

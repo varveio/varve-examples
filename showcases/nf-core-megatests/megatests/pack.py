@@ -30,10 +30,20 @@ import record as rec
 MAX_ARCHIVE_BYTES = 1610612736  # 1.5 GiB compressed
 MAX_TOTAL_BYTES = 3 * (1 << 30)  # the archive and its unpacked files together
 NAME = re.compile(r"^[A-Za-z0-9._-]+$")
-SCHEMA_VERSION = 2  # the record schema of Varve 0.3.0; a server refuses a record at another version
+#: The record schema each Varve release line writes. A server refuses a record at another schema, and a
+#: record is upgraded in place by the first command of a later release, so a pack must be made with the
+#: release the server runs.
+SCHEMA_VERSIONS = {"0.3": 2, "0.4": 6}
 
 
-def validate_home(home: str, names: list[str], need_inventory: bool = True) -> list[str]:
+def schema_version(varve_version: str) -> int | None:
+    """The record schema of a Varve release, from its version (v0.4.0-rc.1 is 0.4); None for a release not
+    listed and for a development build (0.1.0-dev, v0.3.0-42-gfa5263d), whose schema may be ahead of its tag."""
+    found = re.fullmatch(r"v?(\d+)\.(\d+)\.\d+(?:-rc\.\d+)?(?:\+dirty)?", varve_version)
+    return SCHEMA_VERSIONS.get(f"{found.group(1)}.{found.group(2)}") if found else None
+
+
+def validate_home(home: str, names: list[str], schema: int, need_inventory: bool = True) -> list[str]:
     """Every reason this home must not be packed: the rules of the server that will start from it."""
     problems = []
     if need_inventory and not any(name.startswith("inventories/") for name in names):
@@ -50,11 +60,11 @@ def validate_home(home: str, names: list[str], need_inventory: bool = True) -> l
     connection = sqlite3.connect(f"file:{os.path.join(home, 'db', 'varve.db')}?mode=ro", uri=True)
     try:
         version = connection.execute("select max(version_id) from goose_db_version where is_applied = 1").fetchone()[0]
-        if version != SCHEMA_VERSION:
-            problems.append(f"the record is at schema version {version}, not {SCHEMA_VERSION}: another Varve build opened this home")
+        if version != schema:
+            problems.append(f"the record is at schema version {version}, not {schema}: another Varve build opened this home")
         tables = [row[0] for row in connection.execute("select name from sqlite_master where type = 'table'")]
         newer = [f"{table}.{row[1]}" for table in tables for row in connection.execute(f'pragma table_info("{table}")') if row[1].startswith("own_")]
-        if newer:
+        if newer and schema < 3:  # stored figures (own_ columns) came with schema 3
             problems.append(f"columns of a newer schema are present: {', '.join(newer[:3])}")
     finally:
         connection.close()
@@ -129,8 +139,12 @@ def main() -> int:
             raise rec.VarveError(f"storage {slug} is missing, or live listing on for {listing_on}: run check.py first")
         root = record.json("show", f"{slug}:")
         total = record.json("find", f"{slug}:", "-L", "1")["total"]
+        varve = record.version()
+        schema = schema_version(varve["version"])
+        if schema is None:
+            raise RuntimeError(f"varve {varve['version']} is not a release this showcase knows: add its record schema to SCHEMA_VERSIONS")
         names = members(record.home)
-        problems = validate_home(record.home, names, config["storage"].get("inventory", True))
+        problems = validate_home(record.home, names, schema, config["storage"].get("inventory", True))
         if problems:
             raise RuntimeError("the home breaks the hosting rules:\n  " + "\n  ".join(problems))
     except (rec.VarveError, OSError, RuntimeError) as problem:
@@ -155,10 +169,10 @@ def main() -> int:
         "bytes": packed,
         "unpacked_bytes": unpacked,
         "object_name": f"packs/nf-core/{args.name.removeprefix('nf-core-')}.tar.gz",
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": schema,
         "sha256": sha256(archive),
         "build_date": args.date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
-        "varve": record.version(),
+        "varve": varve,
         "storage": {"slug": slug, "uri": storage.get("uri"), "live_listing": storage.get("live_listing"), "anonymous": storage.get("anonymous")},
         "storages_with_live_listing": listing_on,
         "inventory": {"listed_at": listed, "manifest_digest": (storage.get("inventory_use") or {}).get("manifest_digest")},

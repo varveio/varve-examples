@@ -25,7 +25,7 @@ export VARVE_BIN=/path/to/varve
 make record WORK=work ITEMS=/path/to/items.json BASE_HOME=/path/to/base-home
 ```
 
-This revises the items, copies the base home, loads them and checks the result. From
+This revises the items, copies the base home, stores the totals of its listing (Varve 0.4 on), loads the items and checks the result. From
 the raw cache instead, build the items first: `make items WORK=work LISTING=…`, then
 `make record WORK=work BASE_HOME=…`.
 
@@ -127,5 +127,6 @@ interrupted fetch resumes: run the same command again. Keep `WORK`.
 ## After a new Varve release
 
 Rebuild the pack with the new binary: a record is at one schema version and a server refuses
-another. If the release changes the schema, set `SCHEMA_VERSION` in `megatests/pack.py` to it.
+another. For a new release line, add its schema to `SCHEMA_VERSIONS` in `megatests/pack.py`;
+`pack` refuses a release it does not list.
 Run the tests against it (`VARVE_BIN=… make test`) and open the views.

@@ -16,7 +16,7 @@ The checks, each printed with its result:
                the queries: that fails the check where the settings say "require_query")
   start        the folder the storage's description names to start with is registered, its latest
                recorded run failed in a named task, its work and task directories are linked,
-               and `varve summary` sums it up in the number of layouts the description says
+               and `varve summary` sums it up in the number of layouts (0.4: patterns) the description says
   runs         no run (name and session) is the latest recorded run of two folders, so a total
                of nextflow.cpu-hours counts no run twice
   outcome      a folder's nextflow.latest-status and its description agree, and only a failed
@@ -144,8 +144,10 @@ def check_start(record: rec.Record, slug: str, paths: list[dict], root: dict, st
     for key in ("nextflow.work-dir", "error.task-dir"):
         if key not in attributes:
             problems.append(f"{start['path']}: no {key}, so a visitor cannot follow the link")
-    if start.get("layouts") and f"{start['layouts']} layouts hold" not in record.run("summary", f"{slug}:{start['path']}", check=False).stdout:
-        problems.append(f"{start['path']}: `varve summary` does not sum it up as {start['layouts']} layouts")
+    summary = record.run("summary", f"{slug}:{start['path']}", check=False).stdout if start.get("layouts") else ""
+    # Varve 0.3 says "N layouts hold", 0.4 "N patterns hold".
+    if start.get("layouts") and not any(f"{start['layouts']} {word} hold" in summary for word in ("layouts", "patterns")):
+        problems.append(f"{start['path']}: `varve summary` does not sum it up as {start['layouts']} layouts or patterns")
     return problems
 
 
