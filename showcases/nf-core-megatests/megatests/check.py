@@ -144,7 +144,9 @@ def check_start(record: rec.Record, slug: str, paths: list[dict], root: dict, st
     for key in ("nextflow.work-dir", "error.task-dir"):
         if key not in attributes:
             problems.append(f"{start['path']}: no {key}, so a visitor cannot follow the link")
-    if start.get("layouts") and f"{start['layouts']} layouts hold" not in record.run("summary", f"{slug}:{start['path']}", check=False).stdout:
+    summary = record.run("summary", f"{slug}:{start['path']}", check=False).stdout if start.get("layouts") else ""
+    # Varve 0.3 says "N layouts hold", 0.4 "N patterns hold".
+    if start.get("layouts") and not any(f"{start['layouts']} {word} hold" in summary for word in ("layouts", "patterns")):
         problems.append(f"{start['path']}: `varve summary` does not sum it up as {start['layouts']} layouts")
     return problems
 

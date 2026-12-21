@@ -22,7 +22,7 @@ the `varve` binary with no credentials and a proxy that refuses every connection
 | 4 | joins | `make items`: joins | stages 2 and 3 | docs sections matched to output folders, tasks matched to modules |
 | 5 | build | `make items`: build | stages 2–4, `data/reviewed-folders.json` | `WORK/build/out/items.json` |
 | 6 | revise | `make revise` | items | `WORK/items.json`, `WORK/revise-report.json` |
-| 7 | load | `make home load` | `BASE_HOME`, `WORK/items.json`, `data/record-settings.json` | `WORK/home`, `WORK/loaded.json` |
+| 7 | load | `make home analyze load` | `BASE_HOME`, `WORK/items.json`, `data/record-settings.json` | `WORK/home` (with its listing's stored totals, Varve 0.4 on), `WORK/loaded.json` |
 | 8 | check | `make check` | `WORK/home` | a pass or fail per check |
 | 9 | pack | `make pack` | `WORK/home` | `WORK/pack/NAME.tar.gz`, `NAME.manifest.json` |
 

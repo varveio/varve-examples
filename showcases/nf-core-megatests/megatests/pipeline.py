@@ -255,6 +255,24 @@ class Pipeline:
         shutil.copytree(self.args.base_home, self.home)
         self.script("compact.py", self.home)
 
+    def stage_analyze(self) -> None:
+        """Store the totals of the inventory in use (Varve 0.4 on), which grouped sizes and the hosted server read.
+
+        Without them Varve 0.4 sizes no group, and the saved views' answers could not be written. Varve 0.3
+        has no such command and needs none; a record with no inventory has nothing to analyze.
+        """
+        import record as rec
+
+        record = rec.Record(self.home)
+        storage = record.storage(rec.settings()["storage"]["slug"])
+        if not (storage or {}).get("inventory_id"):
+            return
+        if record.run("inventory", "analyze", "--help", check=False).returncode != 0:
+            say("analyze: this Varve has no `inventory analyze`; nothing to store")
+            return
+        say(f"analyze: storing the totals of {storage['inventory_id']}")
+        record.run("inventory", "analyze", storage["slug"])
+
     def stage_load(self) -> None:
         state = os.path.join(self.work, "loaded.json")
         extra = ["--previous", state] if os.path.exists(state) else []
@@ -315,6 +333,7 @@ class Pipeline:
                     "--as-of", (listed or "")[:10], "--report", os.path.join(folder, "merge-report.json"))
         self.script("revise.py", merged, os.path.join(self.work, "items.json"), "--report", os.path.join(self.work, "revise-report.json"),
                     "--listing", os.path.join(new, "*.parquet"))
+        self.stage_analyze()  # the new listing in use has no stored totals until it is analyzed
         self.script("load.py", self.home, os.path.join(self.work, "items.json"), "--previous", state, "--only-changed", "--state", state)
         self.args.no_expect = True
         self.stage_check()
@@ -356,11 +375,11 @@ class Pipeline:
         self.script("items/taxonomy.py", os.path.join(self.work, "items.json"), isolated=True, log=os.path.join(EXAMPLE, "docs", "taxonomy.md"))
 
     def stage_record(self) -> None:
-        for stage in ("revise", "home", "load", "check"):
+        for stage in ("revise", "home", "analyze", "load", "check"):
             getattr(self, f"stage_{stage}")()
 
 
-STAGES = ["list", "plan", "fetch", "items", "revise", "home", "load", "check", "export", "compare", "manifest", "pack", "taxonomy", "record", "update"]
+STAGES = ["list", "plan", "fetch", "items", "revise", "home", "analyze", "load", "check", "export", "compare", "manifest", "pack", "taxonomy", "record", "update"]
 
 
 def main() -> int:

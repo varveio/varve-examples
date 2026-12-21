@@ -102,18 +102,23 @@ bucket, but it needs inputs that are not in this repository and are not publishe
 checked. Whether these inputs will be published is not decided.
 
 ```sh
-export VARVE_BIN=/path/to/varve            # v0.3.0, which the server must run too
+export VARVE_BIN=/path/to/varve            # v0.3.0 or v0.4.0, the release the server runs
 
-make record  WORK=work ITEMS=items.json BASE_HOME=base-home   # revise, load, check: about 6 minutes
+make record  WORK=work ITEMS=items.json BASE_HOME=base-home   # revise, analyze, load, check: about 6 minutes
 make compare WORK=work REFERENCE=reference.json               # against an export of the served record
 make pack    WORK=work NAME=nf-core-2026-12-09-main-fa5263d-7 # the archive and its manifest
 ```
 
-**Which Varve.** The record and its saved views need the query language, and `pack` accepts
-only a record at the schema of Varve v0.3.0, so the build needs v0.3.0; CI runs the tests with
-it. A record written with an earlier release is upgraded in place by the first v0.3.0 command
-that opens it, and earlier releases refuse it afterwards; the stages from `home` on open only
-their copy of the base home, `WORK/home`. The pack behind the demo was made with a build of
+**Which Varve.** The record and its saved views need the query language, so the build needs
+v0.3.0 or a later release that `pack` knows (`SCHEMA_VERSIONS` in `megatests/pack.py`): the
+pack must be made with the release the server runs, since a server refuses a record at another
+schema. CI runs the tests with v0.3.0. A record written with an earlier release is upgraded in
+place by the first command of a later one that opens it, and earlier releases refuse it
+afterwards; the stages from `home` on open only their copy of the base home, `WORK/home`.
+From v0.4.0, `record` and `update` also run `analyze` before `load`: it stores the totals of the
+listing in use (`varve inventory analyze`), from which v0.4 sizes a group and the hosted server
+answers. Without them a group's size is unknown, and `load` refuses to write a saved view's
+answer rather than write 0 B. The pack behind the demo was made with a build of
 `main` at `fa5263d`, shortly before v0.2.0, which is why its name carries the commit; it has not
 been rebuilt or checked with v0.3.0.
 
