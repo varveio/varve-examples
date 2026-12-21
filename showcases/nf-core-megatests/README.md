@@ -186,8 +186,9 @@ loaded) and the raw cache. What it does:
    | has nothing new or changed under it | left exactly as it is. Files that were only deleted do not change what a run did |
    | has no object left in the listing | kept, with every fact, and marked `folder.state=removed` and `removed.as-of=<date>`. Nothing is unregistered: the record of a folder outlives the folder, as Varve keeps a registered path whose storage is absent. `varve find megatests: -q 'folder.state:removed'` lists them, for whoever decides to unregister |
 
-5. **Revises** the merged items (links to folders that are now gone become plain facts), and
-   **writes only the items that differ** from the last load. A description someone changed in the
+5. **Revises** the merged items (links to folders that are now gone become plain facts), stores
+   the new listing's totals (`analyze`, Varve 0.4 on), and **writes only the items that differ**
+   from the last load. A description someone changed in the
    meantime is kept. Sizes and file counts move by themselves, because Varve reads them from
    the listing in use. The views' answers are computed again.
 6. **Checks** the record. `make pack NO_EXPECT=yes` then packs it under a new name.

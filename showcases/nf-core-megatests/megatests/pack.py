@@ -37,8 +37,9 @@ SCHEMA_VERSIONS = {"0.3": 2, "0.4": 6}
 
 
 def schema_version(varve_version: str) -> int | None:
-    """The record schema of a Varve release, from its version (v0.4.0-rc.1 is 0.4); None for one not listed."""
-    found = re.match(r"v?(\d+)\.(\d+)\.", varve_version)
+    """The record schema of a Varve release, from its version (v0.4.0-rc.1 is 0.4); None for a release not
+    listed and for a development build (0.1.0-dev, v0.3.0-42-gfa5263d), whose schema may be ahead of its tag."""
+    found = re.fullmatch(r"v?(\d+)\.(\d+)\.\d+(?:-rc\.\d+)?(?:\+dirty)?", varve_version)
     return SCHEMA_VERSIONS.get(f"{found.group(1)}.{found.group(2)}") if found else None
 
 

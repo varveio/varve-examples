@@ -13,6 +13,7 @@ Stages (run the ones named, in the order given):
   items      catalog, harvest and build from the files already fetched. No request to anyone.
   revise     Apply the rules of revise.py to --items, into WORK/items.json.
   home       Start WORK/home afresh as a copy of --base-home.
+  analyze    Store the totals of WORK/home's listing in use (Varve 0.4 on), which grouped sizes need.
   load       Load WORK/items.json into WORK/home (--dry-run changes nothing).
   check      Check WORK/home; any failed check stops the run.
   export     Export WORK/home to WORK/export.json.
@@ -20,7 +21,7 @@ Stages (run the ones named, in the order given):
   manifest   Write WORK/inputs-manifest.tsv: every input with its size and SHA-256.
   pack       Compact and pack WORK/home into WORK/pack/NAME.tar.gz with a manifest.
   taxonomy   Write docs/taxonomy.md from WORK/items.json.
-  record     revise, home, load, check.
+  record     revise, home, analyze, load, check.
   update     Bring WORK/home up to a new listing: list (needs --bill-the-owners unless the home
              already holds a newer listing), compare the two listings, fetch only new or changed
              run files, rebuild, and write only the paths the bucket changed. --dry-run prints
@@ -264,8 +265,11 @@ class Pipeline:
         import record as rec
 
         record = rec.Record(self.home)
-        storage = record.storage(rec.settings()["storage"]["slug"])
+        wanted = rec.settings()["storage"]
+        # By its URI, as load.py finds it: a base home may name the bucket otherwise until load renames it.
+        storage = next((found for found in record.storages() if found.get("uri") == wanted["uri"]), None)
         if not (storage or {}).get("inventory_id"):
+            say(f"analyze: {wanted['uri']} has no inventory in use; nothing to store")
             return
         if record.run("inventory", "analyze", "--help", check=False).returncode != 0:
             say("analyze: this Varve has no `inventory analyze`; nothing to store")
@@ -401,12 +405,17 @@ def main() -> int:
     args = parser.parse_args()
     args.base_home = args.base_home or os.path.join(args.work, "listing-home")
     pipeline = Pipeline(args)
+    import record as rec
+
     try:
         for stage in args.stages:
             getattr(pipeline, f"stage_{stage}")()
     except subprocess.CalledProcessError as failure:
         print(f"pipeline: stage `{stage}` stopped: a step exited {failure.returncode}", file=sys.stderr)
         return failure.returncode or 1
+    except rec.VarveError as failure:
+        print(f"pipeline: stage `{stage}` stopped: {failure}", file=sys.stderr)
+        return 1
     return 0
 
 

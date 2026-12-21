@@ -104,6 +104,10 @@ the inventory, so sizes and file counts come with the load. A reload with `--pre
 descriptions a person changed, removes keys the build no longer sets and unregisters paths that
 are gone. `--dry-run` asks Varve what each batch would do and writes nothing.
 
+`make analyze`, which `record` and `update` run before `load`, stores the totals of the listing in
+use (`varve inventory analyze`, Varve 0.4 on). Varve 0.4 sizes a group only from them, and the
+saved views' answers are sizes of groups; `load` refuses an unknown size rather than write 0 B.
+
 ## 8 Check (`check.py`) and scan (`scan.py`)
 
 Fails the build when: live listing is on; the counts differ from `data/record-settings.json`; a
